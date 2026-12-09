@@ -6,10 +6,10 @@
 <title>尺度｜平面圖小幫手</title>
 <link rel="stylesheet" href="dist/style.css">
 <script defer src="dist/geometry.js"></script>
-<script defer src="dist/tools.js"></script><script defer src="dist/app.js"></script>
+<script defer src="dist/tools.js"></script><script defer src="dist/upgrade.js"></script><script defer src="dist/app.js"></script>
 </head>
 <body>
-<header class="top"><div class="brand"><span class="logo">◫</span><div><strong>尺度</strong><small>平面圖小幫手</small></div></div><div class="actions"><button id="new">新增空白</button><button id="import">開啟專案</button><button id="save">儲存專案</button><button id="print" class="primary">輸出 PDF</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<header class="top"><div class="brand"><span class="logo">◫</span><div><strong>尺度</strong><small>平面圖小幫手</small></div></div><button id="more" aria-expanded="false" aria-controls="project-actions">專案 ⋯</button><div class="actions" id="project-actions"><button id="new">新增空白</button><button id="import">開啟專案</button><button id="save">儲存專案</button><button id="library-open">專案與方案</button><button id="export-svg">SVG</button><button id="export-png">PNG</button><button id="print" class="primary">輸出 PDF</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
 <main>
 <div class="title"><div><label for="project">專案名稱</label><input id="project" maxlength="80"></div><span id="status" role="status"></span></div>
 <div class="work">
@@ -21,11 +21,11 @@
 <button id="zoom-out" aria-label="縮小">−</button><output id="zoom-level">100%</output><button id="zoom-in" aria-label="放大">＋</button><button id="fit">看全圖</button>
 <button id="grid">格線</button><button id="snap">自動貼齊</button><button id="distances">物件距離</button>
 </div>
-<div class="paper"><svg id="plan" role="group" aria-label="比例平面圖"></svg></div>
+<div class="paper"><div id="canvas-guide" role="status" hidden></div><div id="empty" hidden><strong>開始畫平面圖</strong><div class="actions"><button data-empty="rectangle">建立矩形</button><button data-empty="l-room">建立 L 形</button><button data-empty="example">載入客廳範例</button></div></div><svg tabindex="0" id="plan" role="group" aria-label="比例平面圖" preserveAspectRatio="xMidYMid meet"></svg></div>
 <footer><span>單位 cm</span><span>點選物件編輯 · 拖曳家具調整位置</span></footer>
 </section>
 <aside>
-<section class="panel setup">
+<section class="panel setup"><details><summary>底圖與建築設備</summary><div class="fields"><label class="wide">匯入 PNG / JPG / WebP<input type="file" id="background-file" accept="image/png,image/jpeg,image/webp"></label><label>透明度<input id="background-opacity" type="range" min="0" max="100" value="45"></label><label><input id="background-lock" type="checkbox">鎖定底圖</label></div><div class="actions"><button id="calibrate">兩點校正</button><button id="background-move">移動底圖</button><button id="background-remove">移除底圖</button></div><div class="fields"><label class="wide">新增建築設備<select id="fixture"><option value="double">雙開門</option><option value="slide">橫拉門</option><option value="window">一般窗</option><option value="fullWindow">落地窗</option><option value="outlet">插座</option><option value="network">弱電箱</option><option value="ac">冷氣室內機</option><option value="water">給水</option><option value="drain">排水</option><option value="gas">瓦斯管線</option></select></label></div><button id="fixture-add">加入設備</button></details></section><section class="panel setup">
 <details><summary>專案資料與空間模板</summary>
 <div class="fields">
 <label class="wide">地址或備註<input id="address" maxlength="180"></label>
@@ -38,16 +38,16 @@
 <div class="actions"><button id="rectangle">新增矩形</button><button id="l-room">新增 L 形</button></div>
 </details>
 </section>
-<section class="panel"><h2>物件編輯</h2><label for="objects">選取物件</label><select id="objects"></select><div id="editor"></div>
+<section class="panel"><h2>物件編輯</h2><label for="objects">選取物件</label><select id="objects"></select><div id="editor"></div><div class="actions" id="object-actions" hidden><button data-object-action="ccw">逆轉 90°</button><button data-object-action="cw">順轉 90°</button><button data-object-action="copy">複製</button><button data-object-action="return">移回室內</button><button data-object-action="preset">存為範本</button></div><div id="batch" class="actions" hidden><button data-batch="left">靠左</button><button data-batch="center">水平置中</button><button data-batch="spread">水平等距</button><button data-batch="delete">批次移除</button></div>
 <div class="library">
 <label for="preset">家具與設備範本</label>
 <select id="preset"></select>
 <div class="actions"><button id="add-preset">加入範本</button><button id="add-label">放置文字標註</button></div>
 </div></section>
-<section class="panel"><h2>尺寸與通行</h2><div id="measurements"></div><div id="checks"></div></section>
+<section class="panel"><h2>尺寸與通行</h2><div id="measurements"></div><div id="checks"></div><div id="area"></div></section>
 </aside>
 </div>
 <div id="print-meta"></div><section class="panel shopping"><div class="section-title"><h2>家具清單</h2><button id="csv">匯出 CSV</button></div><div id="shopping"></div></section>
-</main>
+</main><div id="toast" role="alert" hidden></div><dialog id="library"><div class="section-title"><h2>本機專案與配置方案</h2><button id="library-close">關閉</button></div><div class="actions"><button id="library-save">收藏目前專案</button><button id="layout-add">複製為新方案</button></div><div id="layouts"></div><div id="library-list"></div></dialog>
 </body>
 </html>

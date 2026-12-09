@@ -10,11 +10,12 @@ const gap = (p, a, b) => {
 function local(p, item) {
   const angle = radians(item.angle || 0);
   const x = p.x - item.x, y = p.y - item.y;
-  return {x: x * Math.cos(angle) + y * Math.sin(angle), y: y * Math.cos(angle) - x * Math.sin(angle)};
+  const cx=item.w/2,cy=item.h/2;
+  return {x:cx+(x-cx)*Math.cos(angle)+(y-cy)*Math.sin(angle),y:cy+(y-cy)*Math.cos(angle)-(x-cx)*Math.sin(angle)};
 }
 function corners(item) {
   const angle = radians(item.angle || 0), c = Math.cos(angle), s = Math.sin(angle);
-  return [[0,0],[item.w,0],[item.w,item.h],[0,item.h]].map(([x,y]) => ({x:item.x+x*c-y*s,y:item.y+x*s+y*c}));
+  return [[0,0],[item.w,0],[item.w,item.h],[0,item.h]].map(([x,y]) => ({x:item.x+item.w/2+(x-item.w/2)*c-(y-item.h/2)*s,y:item.y+item.h/2+(x-item.w/2)*s+(y-item.h/2)*c}));
 }
 function rectGap(point, item) {
   const {x,y} = local(point,item);

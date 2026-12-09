@@ -7,7 +7,7 @@ const presets = {
   "店面":[["四口爐",80,80],["工作台冰箱",150,75],["雙槽水槽",120,60],["出餐台",120,60],["展示櫃",90,60],["收銀台",120,60]]
 };
 const toolState = {mode:"select",grid:true,snap:false,distances:false,zoom:1,center:null,point:null,measure:null,multi:new Set()};
-const history = {past:[],future:[],present:""};
+const history = {past:[],future:[],present:"",selection:null};
 const floorId = ()=>globalThis.crypto?.randomUUID?.() || Date.now()+"-"+Math.random();
 function roomParts(room) {
   if (!room.nw || !room.nh || room.nw>=room.w || room.nh>=room.h) return [room];
@@ -98,13 +98,15 @@ function snapPoint(p, exclude, item) {
   return {x:axis("x"),y:axis("y")};
 }
 function fitView(minX,minY,maxX,maxY) {
-  const w=(maxX-minX+70)/toolState.zoom,h=(maxY-minY+70)/toolState.zoom;
+  const padding=Math.max(70,Math.max(maxX-minX,maxY-minY)*.14);
+  const w=(maxX-minX+padding)/toolState.zoom,h=(maxY-minY+padding)/toolState.zoom;
   const center=toolState.center||{x:(minX+maxX)/2,y:(minY+maxY)/2};
   svg.setAttribute("viewBox",[center.x-w/2,center.y-h/2,w,h].join(" "));
 }
 function dimension(a,b,label,color="#24686c") {
-  const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},width=String(label).length*5.7+8;
   return line(a,b,`stroke="${color}" stroke-dasharray="3 2" stroke-width="1.3"`)+
+    `<rect x="${mid.x-width/2}" y="${mid.y-15}" width="${width}" height="13" rx="5" fill="white" opacity=".85" pointer-events="none"/>`+
     dot(a,`r="2.4" fill="${color}"`)+dot(b,`r="2.4" fill="${color}"`)+
     `<text x="${mid.x}" y="${mid.y-5}" text-anchor="middle" fill="${color}" stroke="white" stroke-width="3" paint-order="stroke" font-size="10">${escape(label)}</text>`;
 }
@@ -125,7 +127,7 @@ function drawTools(model) {
       return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="#24686c" stroke="white" stroke-width="3" paint-order="stroke" font-size="10">${cm(length)} cm</text>`;
     }).join("");
   }
-  markup+=project.items.filter(o=>o.type==="label").map(o=>`<g data-id="${escape(o.id)}" data-move=""><text x="${o.x}" y="${o.y}" style="pointer-events:auto" font-size="${o.w}" fill="#173c48" paint-order="stroke" stroke="#f5fbf9" stroke-width="2">${escape(o.name)}</text></g>`).join("");
+  markup+=project.items.filter(o=>o.type==="label").map(o=>`<g data-id="${escape(o.id)}" data-move=""><text x="${o.x}" y="${o.y}" style="pointer-events:auto" font-size="${o.fixture?11:o.w}" fill="#173c48" paint-order="stroke" stroke="#f5fbf9" stroke-width="2">${escape(o.name)}</text></g>`).join("");
   if(toolState.measure) {
     const [a,b]=toolState.measure;
     markup+=dimension(a,b,cm(Math.hypot(a.x-b.x,a.y-b.y))+" cm","#8b3d82");
@@ -149,17 +151,20 @@ function nearbyGaps(obstacles) {
 function registerChange() {
   const next=JSON.stringify(project);
   if(history.present&&history.present!==next) {
-    history.past.push(history.present);
+    history.past.push({data:history.present,selection:history.selection});
     if(history.past.length>60) history.past.shift();
     history.future=[];
   }
   history.present=next;
+  history.selection=selected;
 }
 function restoreHistory(backward) {
   const from=backward?history.past:history.future, to=backward?history.future:history.past;
   if(!from.length) return;
-  to.push(history.present);
-  history.present=from.pop();
+  to.push({data:history.present,selection:history.selection});
+  const frame=from.pop();
+  history.present=frame.data;
+  selected=history.selection=frame.selection;
   project=validate(JSON.parse(history.present));
   toolState.multi.clear();
   if(!current()) selected=null;
@@ -226,25 +231,26 @@ function toolClick(event) {
   const a=toolState.point;
   toolState.point=null;
   if(mode==="wall") addWall(a,p);
-  else {toolState.measure=[a,p];render();}
+  else {toolState.measure=[a,p];saveView();render();}
   return true;
 }
 function setupTools() {
-  history.present=JSON.stringify(project);
+  history.present=JSON.stringify(project);history.selection=selected;
   const choice=el("preset"), catalog=Object.values(presets).flat();
   let index=0;
   choice.innerHTML=Object.entries(presets).map(([group,entries])=>`<optgroup label="${group}">${entries.map(([name])=>`<option value="${index++}">${name}</option>`).join("")}</optgroup>`).join("");
   el("add-preset").onclick=()=>{
     const [name,w,h]=catalog[Number(choice.value)];
     const room=project.items.find(o=>o.id===selected&&o.type==="room")||project.items.find(o=>o.type==="room");
-    addFloorItem({type:"furniture",name,w,h,x:cm((room?.x||0)+10),y:cm((room?.y||0)+10),angle:0,qty:1,url:""});
+    const item={type:"furniture",name,w,h,angle:0,qty:1,url:""};
+    addFloorItem({...item,...findPlacement(item)});
   };
   el("add-label").onclick=()=>setMode("label");
   el("undo").onclick=()=>restoreHistory(true);
   el("redo").onclick=()=>restoreHistory(false);
   for(const id of ["address","author"]) el(id).onchange=event=>{project[id]=event.target.value.trim();edit();};
   for(const button of document.querySelectorAll("button[data-mode]")) button.onclick=()=>setMode(button.dataset.mode);
-  for(const id of ["grid","snap","distances"]) el(id).onclick=()=>{toolState[id]=!toolState[id];render();};
+  for(const id of ["grid","snap","distances"]) el(id).onclick=()=>{toolState[id]=!toolState[id];saveView();render();};
   for(const [id,factor] of [["zoom-in",1.25],["zoom-out",.8]]) el(id).onclick=()=>{toolState.zoom=limit(toolState.zoom*factor,.25,8);render();};
   el("fit").onclick=()=>{toolState.zoom=1;toolState.center=null;render();};
   for(const l of [false,true]) el(l?"l-room":"rectangle").onclick=()=>{
@@ -256,12 +262,12 @@ function setupTools() {
     addFloorItem({type:"room",name:l?"L 形空間":"矩形空間",x:rooms.length?limit(box.x+box.w+20,-5000,5000):0,y:0,w,h,nw,nh});
     toolState.center=null;toolState.zoom=1;render();
   };
-  el("measurements").onclick=event=>{if(event.target.id==="clear-measure"){toolState.measure=null;render();}};
+  el("measurements").onclick=event=>{if(event.target.id==="clear-measure"){toolState.measure=null;saveView();render();}};
   el("measurements").onchange=event=>{
     if(event.target.id==="threshold"&&event.target.value&&event.target.reportValidity()){project.threshold=Number(event.target.value);edit();}
   };
   document.addEventListener("keydown",event=>{
-    if(event.key==="Escape"){setMode("select");return;}
+    if(event.defaultPrevented) return;
     if(event.target.matches("input,textarea,select")||!(event.ctrlKey||event.metaKey)) return;
     if(["z","y"].includes(event.key.toLowerCase())){event.preventDefault();restoreHistory(event.key.toLowerCase()==="z"&&!event.shiftKey);}
   });
