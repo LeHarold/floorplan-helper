@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尺度｜平面圖小幫手</title>
+<link rel="stylesheet" href="dist/style.css">
+<script defer src="dist/geometry.js"></script>
+<script defer src="dist/tools.js"></script><script defer src="dist/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">◫</span><div><strong>尺度</strong><small>平面圖小幫手</small></div></div><div class="actions"><button id="new">新增空白</button><button id="import">開啟專案</button><button id="save">儲存專案</button><button id="print" class="primary">輸出 PDF</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<main>
+<div class="title"><div><label for="project">專案名稱</label><input id="project" maxlength="80"></div><span id="status" role="status"></span></div>
+<div class="work">
+<section class="drawing" aria-label="平面圖">
+<div class="toolbar"><button data-add="room">＋ 空間</button><button data-add="furniture">＋ 家具</button><button data-add="block">＋ 突出物</button><button data-add="door">＋ 門</button><button id="route">選取起終點</button><button id="clear-route" hidden>清除路線</button></div>
+<div class="toolbar extra" aria-label="繪圖工具">
+<button id="undo" title="Ctrl+Z">復原</button><button id="redo" title="Ctrl+Shift+Z">重做</button>
+<button data-mode="select">選取</button><button data-mode="wall">畫牆</button><button data-mode="measure">量尺寸</button><button data-mode="pan">平移</button><button data-mode="multi">多選</button>
+<button id="zoom-out" aria-label="縮小">−</button><output id="zoom-level">100%</output><button id="zoom-in" aria-label="放大">＋</button><button id="fit">看全圖</button>
+<button id="grid">格線</button><button id="snap">自動貼齊</button><button id="distances">物件距離</button>
+</div>
+<div class="paper"><svg id="plan" role="group" aria-label="比例平面圖"></svg></div>
+<footer><span>單位 cm</span><span>點選物件編輯 · 拖曳家具調整位置</span></footer>
+</section>
+<aside>
+<section class="panel setup">
+<details><summary>專案資料與空間模板</summary>
+<div class="fields">
+<label class="wide">地址或備註<input id="address" maxlength="180"></label>
+<label class="wide">繪製人<input id="author" maxlength="80"></label>
+<label>總寬 cm<input id="template-w" type="number" min="10" max="2500" value="844"></label>
+<label>總深 cm<input id="template-h" type="number" min="10" max="2500" value="390"></label>
+<label>右下缺角寬 cm<input id="notch-w" type="number" min="1" max="2499" value="200"></label>
+<label>右下缺角深 cm<input id="notch-h" type="number" min="1" max="2499" value="120"></label>
+</div>
+<div class="actions"><button id="rectangle">新增矩形</button><button id="l-room">新增 L 形</button></div>
+</details>
+</section>
+<section class="panel"><h2>物件編輯</h2><label for="objects">選取物件</label><select id="objects"></select><div id="editor"></div>
+<div class="library">
+<label for="preset">家具與設備範本</label>
+<select id="preset"></select>
+<div class="actions"><button id="add-preset">加入範本</button><button id="add-label">放置文字標註</button></div>
+</div></section>
+<section class="panel"><h2>尺寸與通行</h2><div id="measurements"></div><div id="checks"></div></section>
+</aside>
+</div>
+<div id="print-meta"></div><section class="panel shopping"><div class="section-title"><h2>家具清單</h2><button id="csv">匯出 CSV</button></div><div id="shopping"></div></section>
+</main>
+</body>
+</html>

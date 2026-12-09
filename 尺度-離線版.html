@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尺度｜平面圖小幫手</title>
+<style>
+:root{font-family:system-ui,"Microsoft JhengHei",sans-serif;color:#192931;background:#edf2f3;--ink:#163b41;--line:#d7e2e2;--accent:#0e675e;--muted:#4d666a}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,select{font:inherit}button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--ink);cursor:pointer;min-height:42px}button:hover,button[aria-pressed=true]{background:#d7ece8;border-color:#79a99e}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #088273;outline-offset:2px}.top{padding:13px max(18px,calc((100vw - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;background:#142f38;color:#fff}.brand{display:flex;gap:12px;align-items:center;white-space:nowrap}.brand strong{display:block;font-size:21px;letter-spacing:.16em}.brand small{color:#b7d6d8}.logo{background:#a2e0cf;color:#15373a;border-radius:10px;font-size:26px;line-height:42px;text-align:center;width:42px}.actions,.toolbar{display:flex;gap:7px;flex-wrap:wrap}.primary{background:#a2e0cf;border-color:#a2e0cf;font-weight:750}main{max-width:1480px;margin:auto;padding:20px}.title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:15px}.title input{font-size:23px;font-weight:750;max-width:100%;background:transparent;border-color:transparent;padding-left:0}.title input:hover{border-color:var(--line)}#status{font-size:14px;color:var(--muted)}.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:15px;align-items:start}.drawing,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.toolbar{padding:12px;border-bottom:1px solid var(--line)}.paper{background:#e8eff0}svg{display:block;width:100%;height:clamp(440px,65vh,780px);touch-action:pan-y}svg.dragging{touch-action:none}svg text{pointer-events:none;user-select:none}svg [data-id]{cursor:pointer}svg [data-move]{touch-action:none;cursor:grab}footer{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;color:var(--muted);font-size:14px}aside{display:grid;gap:15px}.panel{padding:15px}h2{margin:0 0 12px;font-size:18px;color:var(--ink)}label{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}input,select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:7px;padding:7px;color:var(--ink);background:#fbfdfd}input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle;margin-right:7px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0}.wide{grid-column:1/-1}.danger{color:#a03825}.note{padding:9px 10px;background:#edf6f4;border-radius:8px;margin:7px 0;font-size:14px}.warning{background:#fff0e5}.pick{width:100%;text-align:left;margin-top:5px}.shopping{margin-top:15px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}a{color:var(--accent)}@media(max-width:760px){.top,.title{align-items:flex-start}.top{flex-direction:column}.actions button,.toolbar button{padding:7px 9px}main{padding:10px}.work{grid-template-columns:1fr}svg{height:clamp(350px,55vh,520px)}.title input{font-size:20px}}@media print{body{background:white}.top{color:#192931;background:white;padding:0}.brand small{color:#192931}main{padding:0}.work{display:block}.actions,.toolbar,footer,aside .panel:first-child,.section-title button,.pick,#status{display:none!important}.panel,.drawing{break-inside:avoid;margin:8px 0}.paper svg{height:128mm}.title input{padding:0}}
+.extra{align-items:center}.extra output{min-width:42px;text-align:center;font-size:.875rem}.setup summary{cursor:pointer;color:var(--ink);font-weight:650}.library{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}.library .actions{margin-top:7px}.paper [data-selected]{filter:drop-shadow(0 0 2px #0e887c)}.paper svg[data-mode="wall"],.paper svg[data-mode="measure"],.paper svg[data-mode="label"]{cursor:crosshair;touch-action:none}.paper svg[data-mode="pan"]{cursor:grab;touch-action:none}.paper svg[data-mode="pan"]:active{cursor:grabbing}.paper svg[data-mode="route"] [data-id],.paper svg[data-mode="measure"] [data-id],.paper svg[data-mode="wall"] [data-id]{cursor:crosshair}#print-meta{display:none}#measurements:empty{display:none}@media print{aside .setup,aside .panel:has(#editor){display:none!important}#print-meta{display:block;color:#263e43;margin:4px 0;white-space:pre-wrap}.screen-only{display:none!important}}
+
+</style>
+
+
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">◫</span><div><strong>尺度</strong><small>平面圖小幫手</small></div></div><div class="actions"><button id="new">新增空白</button><button id="import">開啟專案</button><button id="save">儲存專案</button><button id="print" class="primary">輸出 PDF</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<main>
+<div class="title"><div><label for="project">專案名稱</label><input id="project" maxlength="80"></div><span id="status" role="status"></span></div>
+<div class="work">
+<section class="drawing" aria-label="平面圖">
+<div class="toolbar"><button data-add="room">＋ 空間</button><button data-add="furniture">＋ 家具</button><button data-add="block">＋ 突出物</button><button data-add="door">＋ 門</button><button id="route">選取起終點</button><button id="clear-route" hidden>清除路線</button></div>
+<div class="toolbar extra" aria-label="繪圖工具">
+<button id="undo" title="Ctrl+Z">復原</button><button id="redo" title="Ctrl+Shift+Z">重做</button>
+<button data-mode="select">選取</button><button data-mode="wall">畫牆</button><button data-mode="measure">量尺寸</button><button data-mode="pan">平移</button><button data-mode="multi">多選</button>
+<button id="zoom-out" aria-label="縮小">−</button><output id="zoom-level">100%</output><button id="zoom-in" aria-label="放大">＋</button><button id="fit">看全圖</button>
+<button id="grid">格線</button><button id="snap">自動貼齊</button><button id="distances">物件距離</button>
+</div>
+<div class="paper"><svg id="plan" role="group" aria-label="比例平面圖"></svg></div>
+<footer><span>單位 cm</span><span>點選物件編輯 · 拖曳家具調整位置</span></footer>
+</section>
+<aside>
+<section class="panel setup">
+<details><summary>專案資料與空間模板</summary>
+<div class="fields">
+<label class="wide">地址或備註<input id="address" maxlength="180"></label>
+<label class="wide">繪製人<input id="author" maxlength="80"></label>
+<label>總寬 cm<input id="template-w" type="number" min="10" max="2500" value="844"></label>
+<label>總深 cm<input id="template-h" type="number" min="10" max="2500" value="390"></label>
+<label>右下缺角寬 cm<input id="notch-w" type="number" min="1" max="2499" value="200"></label>
+<label>右下缺角深 cm<input id="notch-h" type="number" min="1" max="2499" value="120"></label>
+</div>
+<div class="actions"><button id="rectangle">新增矩形</button><button id="l-room">新增 L 形</button></div>
+</details>
+</section>
+<section class="panel"><h2>物件編輯</h2><label for="objects">選取物件</label><select id="objects"></select><div id="editor"></div>
+<div class="library">
+<label for="preset">家具與設備範本</label>
+<select id="preset"></select>
+<div class="actions"><button id="add-preset">加入範本</button><button id="add-label">放置文字標註</button></div>
+</div></section>
+<section class="panel"><h2>尺寸與通行</h2><div id="measurements"></div><div id="checks"></div></section>
+</aside>
+</div>
+<div id="print-meta"></div><section class="panel shopping"><div class="section-title"><h2>家具清單</h2><button id="csv">匯出 CSV</button></div><div id="shopping"></div></section>
+</main>
+<script>
+"use strict";
+
+const radians = degrees => degrees * Math.PI / 180;
+const limit = (value, min, max) => Math.max(min, Math.min(max, value));
+const gap = (p, a, b) => {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const t = limit(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+  return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+};
+function local(p, item) {
+  const angle = radians(item.angle || 0);
+  const x = p.x - item.x, y = p.y - item.y;
+  return {x: x * Math.cos(angle) + y * Math.sin(angle), y: y * Math.cos(angle) - x * Math.sin(angle)};
+}
+function corners(item) {
+  const angle = radians(item.angle || 0), c = Math.cos(angle), s = Math.sin(angle);
+  return [[0,0],[item.w,0],[item.w,item.h],[0,item.h]].map(([x,y]) => ({x:item.x+x*c-y*s,y:item.y+x*s+y*c}));
+}
+function rectGap(point, item) {
+  const {x,y} = local(point,item);
+  return Math.hypot(Math.max(0,-x,x-item.w),Math.max(0,-y,y-item.h));
+}
+function inside(p, room) {
+  return p.x >= room.x && p.x <= room.x + room.w && p.y >= room.y && p.y <= room.y + room.h;
+}
+function overlap(a,b) {
+  const ca = corners(a), cb = corners(b);
+  return [a.angle || 0,b.angle || 0].every(angle => [angle,angle+90].every(direction => {
+    const c = Math.cos(radians(direction)), s = Math.sin(radians(direction));
+    const pa = ca.map(p=>p.x*c+p.y*s), pb = cb.map(p=>p.x*c+p.y*s);
+    return Math.min(Math.max(...pa),Math.max(...pb)) - Math.max(Math.min(...pa),Math.min(...pb)) > 1e-6;
+  }));
+}
+function tip(door, open = 0) {
+  const angle = radians(door.angle + (door.swing ?? 1) * open);
+  return {x:door.x+door.w*Math.cos(angle),y:door.y+door.w*Math.sin(angle)};
+}
+function walls(rooms, doors) {
+  const result = [];
+  for (const room of rooms) {
+    for (const horizontal of [true,false]) {
+      const axis = horizontal ? "x" : "y", normal = horizontal ? "y" : "x";
+      const start = room[axis], end = start + room[horizontal ? "w" : "h"];
+      for (const edge of [room[normal],room[normal]+room[horizontal ? "h" : "w"]]) {
+        const point = value => horizontal ? {x:value,y:edge} : {x:edge,y:value};
+        const cuts = doors.flatMap(door => {
+          const other = tip(door);
+          return Math.abs(door[normal]-edge)<0.01 && Math.abs(other[normal]-edge)<0.01
+            ? [[Math.min(door[axis],other[axis]),Math.max(door[axis],other[axis])]] : [];
+        }).sort((a,b)=>a[0]-b[0]);
+        let cursor = start;
+        for (const [a,b] of cuts) {
+          if (b <= cursor || a >= end) continue;
+          if (a > cursor) result.push([point(cursor),point(a)]);
+          cursor = Math.min(end,Math.max(cursor,b));
+        }
+        if (cursor < end) result.push([point(cursor),point(end)]);
+      }
+    }
+  }
+  return result;
+}
+function hits(door, angle, item, padding = 0) {
+  const a = local(door,item), b = local(tip(door,angle),item);
+  let enter = 0, leave = 1;
+  for (const [axis, max] of [["x",item.w],["y",item.h]]) {
+    const delta = b[axis]-a[axis];
+    if (Math.abs(delta)<1e-8) {
+      if (a[axis]<-padding || a[axis]>max+padding) return false;
+      continue;
+    }
+    const first = (-padding-a[axis])/delta, last = (max+padding-a[axis])/delta;
+    enter = Math.max(enter,Math.min(first,last));
+    leave = Math.min(leave,Math.max(first,last));
+    if (enter > leave) return false;
+  }
+  return true;
+}
+function opening(door, obstacles, wallLines = []) {
+  const step = Math.min(1,180 / (Math.PI * door.w * 2));
+  const blocked = at => {
+    const end = tip(door,at);
+    const crossesWall = wallLines.some(([a,b]) => {
+      const horizontal = a.y === b.y, axis = horizontal ? "x" : "y", normal = horizontal ? "y" : "x";
+      const delta = end[normal] - door[normal];
+      if (Math.abs(delta) < 1e-6) return false;
+      const t = (a[normal]-door[normal])/delta;
+      const along = door[axis]+t*(end[axis]-door[axis]);
+      return t > 1e-6 && t <= 1 && along >= Math.min(a[axis],b[axis]) && along <= Math.max(a[axis],b[axis]);
+    });
+    return crossesWall || obstacles.some(item=>hits(door,at,item,1));
+  };
+  let max = door.max;
+  let collided = false;
+  for (let at = 0; at <= door.max; at = Math.min(door.max,at+step)) {
+    if (blocked(at)) { max = Math.max(0,Math.floor(at-step)); collided = true; break; }
+    if (at === door.max) break;
+  }
+  return {max,collided};
+}
+function bounds(rooms) {
+  if (!rooms.length) return {x:0,y:0,w:400,h:300};
+  const x = Math.min(...rooms.map(r=>r.x)), y = Math.min(...rooms.map(r=>r.y));
+  return {x,y,w:Math.max(...rooms.map(r=>r.x+r.w))-x,h:Math.max(...rooms.map(r=>r.y+r.h))-y};
+}
+function routeOptions(rooms, obstacles, barriers, start, finish) {
+  if (!rooms.length || ![start,finish].every(p=>rooms.some(r=>inside(p,r)))) return {step:2,paths:[]};
+  const box = bounds(rooms);
+  const step = Math.max(2,Math.ceil(Math.max(box.w,box.h)/200));
+  const cols = Math.floor(box.w/step)+1, rows = Math.floor(box.h/step)+1, size = cols*rows;
+  const point = i => ({x:box.x+i%cols*step,y:box.y+Math.floor(i/cols)*step});
+  const clearance = p => {
+    if (!rooms.some(r=>inside(p,r))) return 0;
+    let distance = Infinity;
+    for (const item of obstacles) distance = Math.min(distance,rectGap(p,item));
+    for (const [a,b] of barriers) distance = Math.min(distance,gap(p,a,b));
+    return distance;
+  };
+  const widths = Float64Array.from({length:size},(_,i)=>clearance(point(i)));
+  const nearest = p => {
+    if (clearance(p)<=0) return -1;
+    const x = Math.round((p.x-box.x)/step), y = Math.round((p.y-box.y)/step);
+    let best = -1, distance = Infinity;
+    for (let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) {
+      const col=x+dx,row=y+dy,i=row*cols+col;
+      if(col<0||col>=cols||row<0||row>=rows||widths[i]<=step/2) continue;
+      const q=point(i), d=Math.hypot(q.x-p.x,q.y-p.y);
+      if(d<distance && clearance({x:(q.x+p.x)/2,y:(q.y+p.y)/2})>d/4) {best=i;distance=d;}
+    }
+    return best;
+  };
+  const first = nearest(start), last = nearest(finish);
+  if (first < 0 || last < 0) return {step,paths:[]};
+  function find(avoid, radius, minimum = step/2) {
+    const prev = new Int32Array(size).fill(-1), queue = [first];
+    prev[first] = first;
+    for (let index=0;index<queue.length && prev[last]===-1;index++) {
+      const i=queue[index], p=point(i);
+      const neighbors = [];
+      if(i%cols>0) neighbors.push(i-1);
+      if(i%cols<cols-1) neighbors.push(i+1);
+      if(i>=cols) neighbors.push(i-cols);
+      if(i+cols<size) neighbors.push(i+cols);
+      for(const j of neighbors) {
+        if(prev[j]!==-1 || widths[j]<minimum) continue;
+        const q=point(j);
+        if(avoid && gap(q,avoid[0],avoid[1])<radius) continue;
+        if(clearance({x:(p.x+q.x)/2,y:(p.y+q.y)/2})<minimum) continue;
+        prev[j]=i;
+        queue.push(j);
+      }
+    }
+    if(prev[last]===-1) return [];
+    const path=[];
+    for(let i=last;;i=prev[i]) {path.push(point(i));if(i===first) break;}
+    return path.reverse();
+  }
+  function bestPath(avoid, radius) {
+    let route = find(avoid,radius);
+    if (!route.length) return route;
+    let low=step/2, high=Math.min(widths[first],widths[last]);
+    while(high-low>1) {
+      const middle=(low+high)/2;
+      const candidate=find(avoid,radius,middle);
+      if(candidate.length) {low=middle;route=candidate;}
+      else high=middle;
+    }
+    return route;
+  }
+  const main = bestPath();
+  if (!main.length) return {step,paths:[]};
+  const paths = [main];
+  for (const item of obstacles) {
+    const center = corners(item).reduce((p,q)=>({x:p.x+q.x/4,y:p.y+q.y/4}),{x:0,y:0});
+    const dx=finish.x-start.x, dy=finish.y-start.y;
+    const length=Math.hypot(dx,dy);
+    if (length<step) break;
+    const projection=p=>((p.x-center.x)*dx+(p.y-center.y)*dy)/length;
+    if (projection(start)*projection(finish)>=0) continue;
+    const crossing=main.reduce((a,b)=>Math.abs(projection(a))<Math.abs(projection(b))?a:b);
+    const side=Math.sign((crossing.x-center.x)*-dy+(crossing.y-center.y)*dx);
+    if (!side) continue;
+    const reach=2*Math.hypot(box.w,box.h)/length;
+    const ray=[center,{x:center.x-side*dy*reach,y:center.y+side*dx*reach}];
+    const alternate=bestPath(ray,step);
+    if(alternate.length && alternate.some(p=>!paths.some(path=>path.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<step*4)))) paths.push(alternate);
+    if(paths.length===3) break;
+  }
+  return {step,paths:paths.map(path=>{
+    const samples=[];
+    for(let i=0;i<path.length;i++){
+      samples.push(path[i]);
+      if(i) samples.push({x:(path[i].x+path[i-1].x)/2,y:(path[i].y+path[i-1].y)/2});
+    }
+    const narrow=samples.reduce((a,b)=>clearance(a)<clearance(b)?a:b);
+    return {points:[start,...path,finish],narrow,width:Math.floor(2*clearance(narrow))};
+  })};
+}
+
+
+
+
+"use strict";
+
+const presets = {
+  "客廳":[["三人沙發",180,78],["單椅",65,65],["茶几",85,52],["電視櫃",150,40]],
+  "餐廳":[["雙人桌",60,60],["四人桌",120,75],["餐椅",45,45]],
+  "臥室":[["雙人床",152,188],["衣櫃",120,60],["床頭櫃",45,45]],
+  "店面":[["四口爐",80,80],["工作台冰箱",150,75],["雙槽水槽",120,60],["出餐台",120,60],["展示櫃",90,60],["收銀台",120,60]]
+};
+const toolState = {mode:"select",grid:true,snap:false,distances:false,zoom:1,center:null,point:null,measure:null,multi:new Set()};
+const history = {past:[],future:[],present:""};
+const floorId = ()=>globalThis.crypto?.randomUUID?.() || Date.now()+"-"+Math.random();
+function roomParts(room) {
+  if (!room.nw || !room.nh || room.nw>=room.w || room.nh>=room.h) return [room];
+  return [
+    {...room,h:room.h-room.nh},
+    {...room,y:room.y+room.h-room.nh,w:room.w-room.nw,h:room.nh}
+  ];
+}
+function roomOutline(room) {
+  const {x,y,w,h,nw,nh}=room;
+  if(roomParts(room).length===1) return corners(room);
+  return [{x,y},{x:x+w,y},{x:x+w,y:y+h-nh},{x:x+w-nw,y:y+h-nh},{x:x+w-nw,y:y+h},{x,y:y+h}];
+}
+function clippedWall(wall, doors) {
+  const horizontal=wall.angle===0, a=horizontal?"x":"y", b=horizontal?"y":"x";
+  const result=[], end=wall[a]+wall.w;
+  const point = n=>({[a]:n,[b]:wall[b]});
+  let cursor=wall[a];
+  const cuts=doors.flatMap(d=>{
+    const t=tip(d);
+    return Math.abs(d[b]-wall[b])<.01&&Math.abs(t[b]-wall[b])<.01
+      ? [[Math.min(d[a],t[a]),Math.max(d[a],t[a])]]:[];
+  }).sort((left,right)=>left[0]-right[0]);
+  for(const [lo,hi] of cuts){
+    if(hi<=cursor||lo>=end) continue;
+    if(lo>cursor) result.push([point(cursor),point(lo)]);
+    cursor=Math.min(end,Math.max(cursor,hi));
+  }
+  if(cursor<end) result.push([point(cursor),point(end)]);
+  return result;
+}
+function enclosedFloor(manual) {
+  if(manual.length<4) return [];
+  const endpoints=manual.flatMap(w=>[w,tip(w)]);
+  const round=n=>cm(n);
+  const axis=k=>[...new Set(endpoints.map(p=>round(p[k])))].sort((a,b)=>a-b);
+  const x=axis("x"), y=axis("y");
+  x.unshift(x[0]-1);x.push(x.at(-1)+1);
+  y.unshift(y[0]-1);y.push(y.at(-1)+1);
+  const cols=x.length-1,rows=y.length-1;
+  const visited=new Uint8Array(cols*rows), queue=[0];
+  const lines=manual.map(w=>[w,tip(w)]);
+  visited[0]=1;
+  for(let k=0;k<queue.length;k++){
+    const index=queue[k],i=index%cols,j=Math.floor(index/cols);
+    for(const [di,dj] of [[-1,0],[1,0],[0,-1],[0,1]]){
+      const u=i+di,v=j+dj,next=v*cols+u;
+      if(u<0||u>=cols||v<0||v>=rows||visited[next]) continue;
+      const midpoint=di ? {x:x[Math.max(i,u)],y:(y[j]+y[j+1])/2} : {x:(x[i]+x[i+1])/2,y:y[Math.max(j,v)]};
+      const blocked=lines.some(([a,b])=>di ? Math.abs(a.x-b.x)<.01&&gap(midpoint,a,b)<.01 : Math.abs(a.y-b.y)<.01&&gap(midpoint,a,b)<.01);
+      if(!blocked){visited[next]=1;queue.push(next);}
+    }
+  }
+  const floor=[];
+  for(let j=1;j<rows-1;j++) for(let i=1;i<cols-1;i++) if(!visited[j*cols+i]){
+    const previous=floor.at(-1);
+    if(previous?.y===y[j]&&previous.x+previous.w===x[i]) previous.w=x[i+1]-previous.x;
+    else floor.push({x:x[i],y:y[j],w:x[i+1]-x[i],h:y[j+1]-y[j]});
+  }
+  return floor;
+}
+function segmentNearest(p,a,b) {
+  const dx=b.x-a.x,dy=b.y-a.y;
+  const t=limit(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);
+  return {x:a.x+t*dx,y:a.y+t*dy};
+}
+function objectGap(a,b) {
+  if(overlap(a,b)) return null;
+  const ac=corners(a),bc=corners(b), candidates=[];
+  for(let i=0;i<4;i++) for(let j=0;j<4;j++){
+    candidates.push([ac[i],segmentNearest(ac[i],bc[j],bc[(j+1)%4])]);
+    candidates.push([segmentNearest(bc[i],ac[j],ac[(j+1)%4]),bc[i]]);
+  }
+  return candidates.map(([p,q])=>({p,q,d:Math.hypot(p.x-q.x,p.y-q.y),a,b})).reduce((best,p)=>p.d<best.d?p:best);
+}
+function snapPoint(p, exclude, item) {
+  if(!toolState.snap) return {x:cm(p.x),y:cm(p.y)};
+  const model=groups(), features=[...model.rooms.flatMap(r=>corners(r)),...model.obstacles.filter(o=>o.id!==exclude).flatMap(corners),...model.lines.flat()];
+  const offsets=item?corners({...item,x:0,y:0}):[{x:0,y:0}];
+  const axis=name=>{
+    let best=Math.round(p[name]/5)*5, distance=5;
+    for(const corner of features) for(const offset of offsets){
+      const value=corner[name]-offset[name], delta=Math.abs(p[name]-value);
+      if(delta<distance){best=value;distance=delta;}
+    }
+    return cm(best);
+  };
+  return {x:axis("x"),y:axis("y")};
+}
+function fitView(minX,minY,maxX,maxY) {
+  const w=(maxX-minX+70)/toolState.zoom,h=(maxY-minY+70)/toolState.zoom;
+  const center=toolState.center||{x:(minX+maxX)/2,y:(minY+maxY)/2};
+  svg.setAttribute("viewBox",[center.x-w/2,center.y-h/2,w,h].join(" "));
+}
+function dimension(a,b,label,color="#24686c") {
+  const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  return line(a,b,`stroke="${color}" stroke-dasharray="3 2" stroke-width="1.3"`)+
+    dot(a,`r="2.4" fill="${color}"`)+dot(b,`r="2.4" fill="${color}"`)+
+    `<text x="${mid.x}" y="${mid.y-5}" text-anchor="middle" fill="${color}" stroke="white" stroke-width="3" paint-order="stroke" font-size="10">${escape(label)}</text>`;
+}
+function drawTools(model) {
+  const {manual,layouts,obstacles}=model;
+  let markup=manual.map(w=>{
+    const end=tip(w);
+    return `<g data-id="${escape(w.id)}">${clippedWall(w,model.doors).map(([a,b])=>line(a,b,`stroke="${w.id===selected?"#11867a":"#203e49"}" stroke-width="4"`)+line(a,b,'stroke="transparent" stroke-width="10"')).join("")}${dimension(w,end,w.w+" cm")}</g>`;
+  }).join("");
+  const layout=layouts.find(r=>r.id===selected);
+  if(layout){
+    const outline=roomOutline(layout);
+    markup+=outline.map((a,i)=>{
+      const b=outline[(i+1)%outline.length];
+      const length=Math.hypot(b.x-a.x,b.y-a.y);
+      const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+      const x=mid.x-(b.y-a.y)/length*12,y=mid.y+(b.x-a.x)/length*12;
+      return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="#24686c" stroke="white" stroke-width="3" paint-order="stroke" font-size="10">${cm(length)} cm</text>`;
+    }).join("");
+  }
+  markup+=project.items.filter(o=>o.type==="label").map(o=>`<g data-id="${escape(o.id)}" data-move=""><text x="${o.x}" y="${o.y}" style="pointer-events:auto" font-size="${o.w}" fill="#173c48" paint-order="stroke" stroke="#f5fbf9" stroke-width="2">${escape(o.name)}</text></g>`).join("");
+  if(toolState.measure) {
+    const [a,b]=toolState.measure;
+    markup+=dimension(a,b,cm(Math.hypot(a.x-b.x,a.y-b.y))+" cm","#8b3d82");
+  }
+  if(toolState.distances) markup+=nearbyGaps(obstacles).map(({p,q,d})=>dimension(p,q,cm(d)+" cm","#b34932")).join("");
+  if(toolState.point) markup+=dot(toolState.point,'r="4" fill="#b34932" stroke="white"');
+  return markup;
+}
+function nearbyGaps(obstacles) {
+  const focused=obstacles.filter(o=>toolState.multi.has(o.id));
+  const threshold=project.threshold??90;
+  const gaps=[];
+  for(let i=0;i<obstacles.length;i++) for(let j=i+1;j<obstacles.length;j++) {
+    const a=obstacles[i],b=obstacles[j];
+    if(focused.length&&!focused.includes(a)&&!focused.includes(b)) continue;
+    const nearest=objectGap(a,b);
+    if(nearest&&nearest.d<threshold) gaps.push(nearest);
+  }
+  return gaps.sort((a,b)=>a.d-b.d).slice(0,8);
+}
+function registerChange() {
+  const next=JSON.stringify(project);
+  if(history.present&&history.present!==next) {
+    history.past.push(history.present);
+    if(history.past.length>60) history.past.shift();
+    history.future=[];
+  }
+  history.present=next;
+}
+function restoreHistory(backward) {
+  const from=backward?history.past:history.future, to=backward?history.future:history.past;
+  if(!from.length) return;
+  to.push(history.present);
+  history.present=from.pop();
+  project=validate(JSON.parse(history.present));
+  toolState.multi.clear();
+  if(!current()) selected=null;
+  saveLocal();
+  render(true);
+}
+function setMode(mode) {
+  choosing=false;
+  toolState.mode=mode;
+  toolState.point=null;
+  render();
+}
+function updateTools(model) {
+  for(const button of document.querySelectorAll("[data-mode]")) if(button.tagName==="BUTTON") button.setAttribute("aria-pressed",toolState.mode===button.dataset.mode&&!choosing);
+  for(const id of ["grid","snap","distances"]) el(id).setAttribute("aria-pressed",toolState[id]);
+  el("undo").disabled=!history.past.length;
+  el("redo").disabled=!history.future.length;
+  el("zoom-level").textContent=Math.round(toolState.zoom*100)+"%";
+  svg.dataset.mode=choosing?"route":toolState.mode;
+  for(const object of svg.querySelectorAll("[data-id]")) if(toolState.multi.has(object.dataset.id)) object.setAttribute("data-selected","");
+  for(const id of ["address","author"]) el(id).value=project[id]||"";
+  el("print-meta").textContent=[project.address,project.author&&"繪製人 "+project.author].filter(Boolean).join("\n");
+  const messages={wall:toolState.point?"點選牆段終點，方向會沿水平或垂直對齊。":"拖曳畫牆，或先點選端點。",measure:toolState.point?"點選量測終點。":"點選兩點量測距離。",label:"點選圖面放置文字，再修改名稱。",multi:"點選物件切換多選，可拖曳整組。"};
+  const measurement=toolState.measure ? cm(Math.hypot(toolState.measure[0].x-toolState.measure[1].x,toolState.measure[0].y-toolState.measure[1].y)) : null;
+  el("measurements").innerHTML=(messages[toolState.mode]?`<p class="screen-only">${messages[toolState.mode]}</p>`:"")+
+    (measurement!==null?`<div class="note">兩點距離 <strong>${measurement} cm</strong> <button id="clear-measure" class="screen-only">清除</button></div>`:"")+
+    (toolState.distances?`<label class="screen-only">距離與走道提醒門檻 cm<input type="number" id="threshold" min="1" max="500" value="${project.threshold??90}"></label>
+    <p>家具和突出物之間的最短距離，走道請用起終點檢查。</p>
+    ${nearbyGaps(model.obstacles).map(({a,b,d})=>`<div class="note warning">${escape(a.name)}與${escape(b.name)}相距 ${cm(d)} cm</div>`).join("")}`:"");
+}
+function addFloorItem(item) {
+  if(project.items.length>=100){notify("每份專案最多 100 個物件。");return;}
+  selected=floorId();
+  project.items.push({...item,id:selected});
+  edit();
+}
+function addWall(a,b) {
+  const horizontal=Math.abs(b.x-a.x)>=Math.abs(b.y-a.y);
+  const size=cm(horizontal?Math.abs(b.x-a.x):Math.abs(b.y-a.y));
+  if(size<1||size>2500){notify("牆長須在 1 至 2500 公分之間。");render();return;}
+  addFloorItem({type:"wall",name:"牆段",x:horizontal?Math.min(a.x,b.x):a.x,y:horizontal?a.y:Math.min(a.y,b.y),w:size,angle:horizontal?0:90});
+}
+function toolClick(event) {
+  const {mode}=toolState;
+  if(mode==="multi"||event.shiftKey) {
+    const target=event.target.closest("[data-id]");
+    if(target) {
+      const id=target.dataset.id;
+      if(toolState.multi.has(id)) toolState.multi.delete(id);else toolState.multi.add(id);
+      selected=id;
+      render();
+    }
+    return true;
+  }
+  if(mode==="label") {
+    const p=snapPoint(coords(event));
+    toolState.mode="select";
+    addFloorItem({type:"label",name:"區域標註",...p,w:14});
+    return true;
+  }
+  if(mode!=="wall"&&mode!=="measure") return mode==="pan";
+  const p=snapPoint(coords(event));
+  if(!toolState.point){toolState.point=p;render();return true;}
+  const a=toolState.point;
+  toolState.point=null;
+  if(mode==="wall") addWall(a,p);
+  else {toolState.measure=[a,p];render();}
+  return true;
+}
+function setupTools() {
+  history.present=JSON.stringify(project);
+  const choice=el("preset"), catalog=Object.values(presets).flat();
+  let index=0;
+  choice.innerHTML=Object.entries(presets).map(([group,entries])=>`<optgroup label="${group}">${entries.map(([name])=>`<option value="${index++}">${name}</option>`).join("")}</optgroup>`).join("");
+  el("add-preset").onclick=()=>{
+    const [name,w,h]=catalog[Number(choice.value)];
+    const room=project.items.find(o=>o.id===selected&&o.type==="room")||project.items.find(o=>o.type==="room");
+    addFloorItem({type:"furniture",name,w,h,x:cm((room?.x||0)+10),y:cm((room?.y||0)+10),angle:0,qty:1,url:""});
+  };
+  el("add-label").onclick=()=>setMode("label");
+  el("undo").onclick=()=>restoreHistory(true);
+  el("redo").onclick=()=>restoreHistory(false);
+  for(const id of ["address","author"]) el(id).onchange=event=>{project[id]=event.target.value.trim();edit();};
+  for(const button of document.querySelectorAll("button[data-mode]")) button.onclick=()=>setMode(button.dataset.mode);
+  for(const id of ["grid","snap","distances"]) el(id).onclick=()=>{toolState[id]=!toolState[id];render();};
+  for(const [id,factor] of [["zoom-in",1.25],["zoom-out",.8]]) el(id).onclick=()=>{toolState.zoom=limit(toolState.zoom*factor,.25,8);render();};
+  el("fit").onclick=()=>{toolState.zoom=1;toolState.center=null;render();};
+  for(const l of [false,true]) el(l?"l-room":"rectangle").onclick=()=>{
+    const inputs=["template-w","template-h",...(l?["notch-w","notch-h"]:[])].map(el);
+    if(!inputs.every(input=>input.value&&input.reportValidity())) return;
+    const [w,h,nw=0,nh=0]=inputs.map(input=>Number(input.value));
+    if(nw>=w||nh>=h){notify("缺角的寬與深都必須小於空間總尺寸。");return;}
+    const rooms=groups().rooms, box=bounds(rooms);
+    addFloorItem({type:"room",name:l?"L 形空間":"矩形空間",x:rooms.length?limit(box.x+box.w+20,-5000,5000):0,y:0,w,h,nw,nh});
+    toolState.center=null;toolState.zoom=1;render();
+  };
+  el("measurements").onclick=event=>{if(event.target.id==="clear-measure"){toolState.measure=null;render();}};
+  el("measurements").onchange=event=>{
+    if(event.target.id==="threshold"&&event.target.value&&event.target.reportValidity()){project.threshold=Number(event.target.value);edit();}
+  };
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){setMode("select");return;}
+    if(event.target.matches("input,textarea,select")||!(event.ctrlKey||event.metaKey)) return;
+    if(["z","y"].includes(event.key.toLowerCase())){event.preventDefault();restoreHistory(event.key.toLowerCase()==="z"&&!event.shiftKey);}
+  });
+}
+
+
+
+"use strict";
+
+const el = id => document.getElementById(id);
+const kinds = {room:"空間",furniture:"家具",block:"突出物",door:"單扇門",wall:"牆段",label:"文字標註"};
+const defaults = {
+  room:{w:300,h:300},furniture:{w:120,h:65,angle:0,qty:1,url:""},block:{w:25,h:15,angle:0},
+  door:{w:85,angle:90,swing:1,max:90}
+};
+const seed = {version:1,name:"客廳配置",items:[
+  {id:"living",type:"room",name:"客廳",x:0,y:0,w:185,h:320},
+  {id:"hall",type:"room",name:"玄關",x:185,y:0,w:155,h:320},
+  {id:"sofa",type:"furniture",name:"三人沙發",x:2,y:12,w:180,h:78,angle:0,qty:1,url:""},
+  {id:"table",type:"furniture",name:"茶几",x:57,y:142,w:85,h:52,angle:0,qty:1,url:""},
+  {id:"pillar",type:"block",name:"柱子",x:0,y:292,w:28,h:28,angle:0},
+  {id:"door",type:"door",name:"客廳門",x:185,y:180,w:84,angle:90,swing:1,max:90}
+]};
+const key = "scale-floorplan-v1";
+const fields = {name:"名稱",x:"左側位置 X",y:"上側位置 Y",w:"寬度",h:"深度",angle:"旋轉角度",max:"現場最大開角",swing:"開門方向",qty:"採買數量",url:"商品網址",estimated:"尺寸為估測",nw:"缺角寬度",nh:"缺角深度"};
+const types = {room:["name","x","y","w","h","nw","nh","estimated"],furniture:["name","x","y","w","h","angle","qty","url","estimated"],
+  block:["name","x","y","w","h","angle","estimated"],door:["name","x","y","w","angle","swing","max","estimated"],wall:["name","x","y","w","angle","estimated"],label:["name","x","y","w"]};
+const numberLimits = {x:[-5000,5000],y:[-5000,5000],w:[1,2500],h:[1,2500],angle:[-360,360],max:[0,180],qty:[1,999],nw:[0,2499],nh:[0,2499]};
+const escape = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const cm = number => Number(number.toFixed(1));
+function safeURL(value) {
+  try {const url = new URL(value);return ["http:","https:"].includes(url.protocol) ? url.href : "";}
+  catch { return ""; }
+}
+function validate(data) {
+  if(!data || data.version!==1 || typeof data.name!=="string" || !Array.isArray(data.items) || data.items.length>100) throw Error();
+  const seen=new Set();
+  return {version:1,name:data.name.slice(0,80),address:String(data.address??"").slice(0,180),author:String(data.author??"").slice(0,80),threshold:Number.isFinite(data.threshold)?limit(data.threshold,1,500):90,items:data.items.map(item=>{
+    if(!item || !Object.hasOwn(types,item.type) || typeof item.id!=="string" || seen.has(item.id)) throw Error();
+    seen.add(item.id);
+    const result={id:item.id,type:item.type};
+    for(const field of types[item.type]) {
+      const value=item[field]??(["nw","nh"].includes(field)?0:undefined);
+      if(numberLimits[field]) {
+        if(!Number.isFinite(value) || value<numberLimits[field][0] || value>numberLimits[field][1]) throw Error();
+        result[field]=value;
+      } else if(field==="swing") {
+        if(![1,-1].includes(value)) throw Error();
+        result[field]=value;
+      } else if(field==="estimated") result[field]=value===true;
+      else result[field]=String(value??"").slice(0,field==="url"?2048:80);
+    }
+    if(result.type==="wall"&&![0,90].includes(result.angle)) throw Error();
+    return result;
+  })};
+}
+let project;
+try {project=validate(JSON.parse(localStorage.getItem(key)));}
+catch {project=structuredClone(seed);}
+let selected=project.items.find(item=>item.type==="furniture")?.id;
+let checkedDoor=project.items.find(item=>item.type==="door")?.id;
+let choosing=false, endpoints=[], picked=[null,null], results=[], drag;
+const svg=el("plan");
+const current=()=>project.items.find(item=>item.id===selected);
+const notify=message=>{el("status").textContent=message;};
+function saveLocal() {
+  try {localStorage.setItem(key,JSON.stringify(project));notify("已儲存至此瀏覽器");}
+  catch {notify("瀏覽器儲存不可用，可下載專案檔");}
+}
+function groups() {
+  const layouts=project.items.filter(i=>i.type==="room");
+  const roomCells=layouts.flatMap(roomParts);
+  const obstacles=project.items.filter(i=>["furniture","block"].includes(i.type));
+  const doors=project.items.filter(i=>i.type==="door");
+  const manual=project.items.filter(i=>i.type==="wall");
+  const seams=layouts.filter(r=>roomParts(r).length===2).map(r=>({x:r.x,y:r.y+r.h-r.nh,w:r.w-r.nw,angle:0}));
+  const floor=layouts.length?[]:enclosedFloor(manual);
+  const rooms=[...roomCells,...floor];
+  const lines=[...walls(roomCells,[...doors,...seams]),...manual.flatMap(w=>clippedWall(w,doors))];
+  return {layouts,rooms,floor,obstacles,doors,manual,lines,openings:Object.fromEntries(doors.map(d=>[d.id,opening(d,obstacles,lines)]))};
+}
+function recalc(model) {
+  results=[];
+  const door=model.doors.find(d=>d.id===checkedDoor);
+  if(endpoints.length!==2) return;
+  results=(door?[0,1]:[0]).map(state=>{
+    const leaves=model.doors.map(d=>[d,tip(d,d===door && state===0?0:model.openings[d.id].max)]);
+    return routeOptions(model.rooms,model.obstacles,[...model.lines,...leaves],...endpoints);
+  });
+}
+const line=(a,b,attrs="")=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${attrs}/>`;
+const dot=(p,attrs)=>`<circle cx="${p.x}" cy="${p.y}" ${attrs}/>`;
+function draw(model, keepView=false) {
+  const {layouts,doors,obstacles,lines,openings,manual}=model;
+  const shapes=[...layouts.flatMap(roomOutline),...obstacles.flatMap(corners),...doors.flatMap(d=>[d,tip(d),tip(d,d.max)]),...manual.flatMap(d=>[d,tip(d)]),...project.items.filter(o=>o.type==="label")];
+  const minX=shapes.length?Math.min(...shapes.map(p=>p.x)):0, minY=shapes.length?Math.min(...shapes.map(p=>p.y)):0;
+  const maxX=shapes.length?Math.max(...shapes.map(p=>p.x)):340, maxY=shapes.length?Math.max(...shapes.map(p=>p.y)):300;
+  if(!keepView) fitView(minX,minY,maxX,maxY);
+  svg.innerHTML=`<defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#b3c8ca" stroke-width=".45"/></pattern>
+    <pattern id="collision" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fce4dc"/><path d="M0 0V6" stroke="#c9523b" stroke-width="2"/></pattern></defs>
+    <rect x="-12000" y="-12000" width="24000" height="24000" fill="${toolState.grid?"url(#grid)":"#edf3f3"}"/>
+    ${model.floor.map(r=>`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#fafdfb"/>`).join("")}
+    ${layouts.map(r=>`<g data-id="${escape(r.id)}"><polygon points="${roomOutline(r).map(p=>p.x+","+p.y).join(" ")}" fill="${r.id===selected?"#d7ebe7":"#fafdfb"}"/><text x="${r.x+r.w/2}" y="${r.y+r.h/2}" text-anchor="middle" fill="#5d7c80" font-size="12">${escape(r.name)}</text>
+    <text x="${r.x+r.w/2}" y="${r.y-10}" text-anchor="middle" fill="#425f66" font-size="10">${r.w} cm</text>
+    <text x="${r.x-9}" y="${r.y+r.h/2}" style="writing-mode:vertical-rl" text-anchor="middle" fill="#425f66" font-size="10">${r.h} cm</text></g>`).join("")}
+    ${lines.map(([a,b])=>line(a,b,'stroke="#203e49" stroke-width="3" stroke-linecap="square"')).join("")}
+    ${obstacles.map(o=>{
+      const risk=obstacles.some(other=>other!==o&&overlap(o,other)) || !fitsFloor(o,model);
+      const doorHit=doors.some(d=>{
+        if(!openings[d.id].collided) return false;
+        for(let a=openings[d.id].max;a<=d.max;a=Math.min(d.max,a+Math.min(1,180/(Math.PI*d.w*2)))) {
+          if(hits(d,a,o,1)) return true;
+          if(a===d.max) break;
+        }
+        return false;
+      });
+      return `<g data-id="${escape(o.id)}" data-move="" transform="translate(${o.x} ${o.y}) rotate(${o.angle})">
+      <rect width="${o.w}" height="${o.h}" rx="${o.type==="block"?0:3}" fill="${doorHit?"url(#collision)":o.type==="block"?"#9cb0b4":"#cbe5db"}" stroke="${risk||doorHit?"#bc452d":o.id===selected?"#017267":"#5c9083"}" stroke-width="${o.id===selected?2:1}"/>
+      ${o.h>=24&&o.w>=45?`<text x="${o.w/2}" y="${o.h/2-2}" text-anchor="middle" fill="#183b40" font-size="10">${escape(o.name)}</text><text x="${o.w/2}" y="${o.h/2+12}" text-anchor="middle" fill="#42676b" font-size="9">${o.w} × ${o.h}</text>`:""}</g>`;
+    }).join("")}
+    ${doors.map(d=>{
+      const start=tip(d), end=tip(d,d.max), safe=tip(d,openings[d.id].max);
+      const arc=`M ${start.x} ${start.y} A ${d.w} ${d.w} 0 0 ${d.swing===1?1:0} ${end.x} ${end.y}`;
+      return `<g data-id="${escape(d.id)}"><path d="${arc}" fill="none" stroke="${openings[d.id].collided?"#bf513a":"#729da0"}" stroke-dasharray="3 3" stroke-width="1.5"/>${line(d,start,'stroke="#769096" stroke-width="1.4" stroke-dasharray="3 3"')}${line(d,safe,'stroke="#126c67" stroke-width="3"')}${dot(d,'r="6" fill="#176e66"')}${line(d,safe,'stroke="transparent" stroke-width="13"')}</g>`;
+    }).join("")}
+    ${results.map(({paths},i)=>paths.map((path,j)=>{
+      const active=picked[i]===j;
+      const color=i===0?"#923885":"#087a63";
+      const points=path.points.map(p=>p.x+","+p.y).join(" ");
+      return `<g data-path="${i},${j}"><polyline points="${points}" fill="none" stroke="transparent" stroke-width="12"/><polyline points="${points}" fill="none" stroke="${color}" stroke-width="${active?3:1}" opacity="${active?1:.55}" stroke-dasharray="${i===0?"4 3":""}"/>${active?dot(path.narrow,`r="4" fill="${color}" stroke="white"`):""}</g>`;
+    }).join("")).join("")}
+    ${drawTools(model)}${endpoints.map((p,i)=>dot(p,`r="4" fill="${i===0?"#0c625f":"#c94531"}" stroke="white"`)).join("")}`;
+}
+function editor() {
+  const item=current();
+  el("objects").innerHTML='<option value="">選取物件</option>'+project.items.map(o=>`<option value="${escape(o.id)}">${escape(o.name)} · ${kinds[o.type]}</option>`).join("");
+  el("objects").value=selected||"";
+  if(!item){el("editor").textContent="從圖面或清單選取物件。";return;}
+  el("editor").innerHTML=`<div class="fields">${types[item.type].map(field=>{
+    const value=item[field]??0, label=field==="w"?({door:"門扇寬度",wall:"牆長",label:"文字大小"}[item.type]||fields[field]):fields[field];
+    if(field==="estimated") return `<label class="wide"><input type="checkbox" data-field="${field}" ${value?"checked":""}>${label}</label>`;
+    if(field==="swing" || field==="angle"&&["door","wall"].includes(item.type)) {
+      const options=field==="swing"?[[1,"順時針"],[-1,"逆時針"]]:item.type==="wall"?[[0,"水平"],[90,"垂直"]]:[[0,"向右"],[90,"向下"],[180,"向左"],[270,"向上"]];
+      return `<label>${field==="angle"&&item.type==="door"?"關門時門扇方向":label}<select data-field="${field}">${options.map(([n,s])=>`<option value="${n}" ${n===value?"selected":""}>${s}</option>`).join("")}</select></label>`;
+    }
+    const range=numberLimits[field];
+    return `<label class="${range?"":"wide"}">${label}<input data-field="${field}" ${range?`type="number" min="${range[0]}" max="${range[1]}" step="${field==="qty"?1:0.1}"`:`maxlength="${field==="url"?2048:80}"`} value="${escape(value)}"></label>`;
+  }).join("")}</div><button id="remove" class="danger">移除${kinds[item.type]}</button>`;
+}
+function fitsFloor(item, model) {
+  if(!corners(item).every(p=>model.rooms.some(r=>inside(p,r)))) return false;
+  return !model.layouts.some(r=>roomParts(r).length===2 &&
+    overlap(item,{x:r.x+r.w-r.nw,y:r.y+r.h-r.nh,w:r.nw,h:r.nh}) &&
+    overlap(item,r));
+}
+function manualDoorFit(door, manual) {
+  const end=tip(door);
+  return manual.some(w=>gap(door,w,tip(w))<.01&&gap(end,w,tip(w))<.01);
+}
+function checks(model) {
+  const {obstacles,rooms,doors,openings,lines}=model;
+  const item=current();
+  let html="";
+  if(item?.type==="furniture"||item?.type==="block") {
+    const points=corners(item);
+    const room=model.layouts.find(r=>points.every(p=>roomParts(r).some(part=>inside(p,part)))&&fitsFloor(item,model));
+    if(room) {
+      const left=Math.min(...points.map(p=>p.x))-room.x, right=room.x+room.w-(roomParts(room).length===2&&Math.max(...points.map(p=>p.y))>room.y+room.h-room.nh?room.nw:0)-Math.max(...points.map(p=>p.x));
+      const top=Math.min(...points.map(p=>p.y))-room.y, bottom=room.y+room.h-(roomParts(room).length===2&&Math.max(...points.map(p=>p.x))>room.x+room.w-room.nw?room.nh:0)-Math.max(...points.map(p=>p.y));
+      html+=`<div class="note">${escape(item.name)}剩餘淨寬 <strong>${cm(left+right)} cm</strong><br>左 ${cm(left)} · 右 ${cm(right)} · 上 ${cm(top)} · 下 ${cm(bottom)} cm</div>`;
+    } else if(!fitsFloor(item,model)) html+='<div class="note warning">物件跨越房間邊界，請檢查牆面。</div>';
+    const conflicts=obstacles.filter(o=>o!==item&&overlap(o,item));
+    if(conflicts.length) html+=`<div class="note warning">與 ${conflicts.map(o=>escape(o.name)).join("、")} 重疊</div>`;
+  }
+  if(project.items.some(o=>o.estimated)) html+='<div class="note warning">含估測尺寸，採買前需複量。</div>';
+  if(doors.length) {
+    html+=`<label for="check-door">比較這扇門</label><select id="check-door">${doors.map(d=>`<option value="${escape(d.id)}" ${checkedDoor===d.id?"selected":""}>${escape(d.name)}</option>`).join("")}</select>`;
+    for(const d of doors) {
+      const end=tip(d);
+      const onWall=manualDoorFit(d,model.manual)||rooms.some(r=>[r.x,r.x+r.w].some(x=>Math.abs(d.x-x)<.01&&Math.abs(end.x-x)<.01&&[d.y,end.y].every(y=>y>=r.y&&y<=r.y+r.h)) ||
+        [r.y,r.y+r.h].some(y=>Math.abs(d.y-y)<.01&&Math.abs(end.y-y)<.01&&[d.x,end.x].every(x=>x>=r.x&&x<=r.x+r.w)));
+      const {max,collided}=openings[d.id];
+      html+=`<div class="note ${collided||!onWall?"warning":""}">${escape(d.name)} · 最多可開 <strong>${max}°</strong>${collided?" · 有碰撞":""}${onWall?"":" · 請把門扇完整放在牆邊"}</div>`;
+    }
+  }
+  if(model.manual.length&&!rooms.length) html+=`<div class="note">將牆段首尾接合形成封閉空間，即可檢查走道。</div>`;
+  if(endpoints.length<2) html+=`<p>${choosing?(endpoints.length?"請在圖上點選終點。":"請在圖上點選起點。"):"選取起終點，檢查沿途最窄處。"}</p>`;
+  for(const [i,{paths,step}] of results.entries()){
+    const title=results.length===1?"通行路線":i===0?"門關上":"門開到最大";
+    const active=paths[picked[i]];
+    html+=`<div class="note"><strong>${title}</strong><br>${active?`最窄 <strong>約 ${active.width} cm</strong> · 圖上圓點標示位置`:paths.length?"請選擇路線":"未找到連通路線"}<br>取樣間距 ${step} cm${active&&active.width<(project.threshold??90)?`<br><strong class="danger">低於設定門檻 ${project.threshold??90} cm</strong>`:""}</div>`;
+    if(paths.length>1) html+=paths.map((p,j)=>`<button class="pick" data-path="${i},${j}" aria-pressed="${picked[i]===j}">路線 ${j+1} · 最窄約 ${p.width} cm</button>`).join("");
+  }
+  el("checks").innerHTML=html;
+}
+function shopping() {
+  const furniture=project.items.filter(o=>o.type==="furniture");
+  el("shopping").innerHTML=furniture.length?`<div class="table"><table><thead><tr><th>品名</th><th>尺寸 cm</th><th>數量</th><th>商品網址</th></tr></thead><tbody>${furniture.map(o=>{
+    const url=safeURL(o.url);
+    return `<tr><td>${escape(o.name)}</td><td>${o.w} × ${o.h}</td><td>${o.qty}</td><td>${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">查看商品</a>`:"—"}</td></tr>`;
+  }).join("")}</tbody></table></div>`:"從工具列加入家具。";
+}
+function render(rebuildRoutes=false) {
+  const model=groups();
+  if(!model.doors.some(d=>d.id===checkedDoor)) checkedDoor=model.doors[0]?.id;
+  if(rebuildRoutes) {
+    recalc(model);
+    picked=results.map(({paths})=>paths.length===1?0:null);
+  }
+  draw(model);
+  updateTools(model);
+  editor();
+  checks(model);
+  shopping();
+  el("route").setAttribute("aria-pressed",choosing);
+  el("clear-route").hidden=!choosing&&!endpoints.length;
+  el("project").value=project.name;
+}
+function edit(){registerChange();saveLocal();render(true);}
+function coords(event) {
+  return new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+}
+function pick(target) {
+  const [state,path]=target.dataset.path.split(",").map(Number);
+  if(results[state]?.paths[path]) {picked[state]=path;render();}
+}
+svg.addEventListener("pointerdown",event=>{
+  if(!event.isPrimary||event.button!==0||choosing||event.shiftKey) return;
+  const mode=toolState.mode;
+  const target=event.target.closest("[data-move]");
+  const item=target&&project.items.find(o=>o.id===target.dataset.id);
+  if(mode!=="pan"&&mode!=="wall"&&(!item||!["select","multi"].includes(mode))) return;
+  const matrix=svg.getScreenCTM().inverse();
+  const from=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix);
+  const view=svg.viewBox.baseVal;
+  const origins=item?[item,...project.items.filter(o=>o!==item&&toolState.multi.has(item.id)&&toolState.multi.has(o.id)&&["furniture","block","label"].includes(o.type))].map(o=>({item:o,x:o.x,y:o.y})):[];
+  drag={id:event.pointerId,item,mode,from,matrix,origins,view:{x:view.x,y:view.y,w:view.width,h:view.height},center:toolState.center,moved:false};
+  if(mode==="pan"||mode==="wall"||mode==="select") svg.setPointerCapture(event.pointerId);
+});
+svg.addEventListener("pointermove",event=>{
+  if(drag?.id!==event.pointerId) return;
+  const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(drag.matrix);
+  const dx=p.x-drag.from.x,dy=p.y-drag.from.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<3) return;
+  if(!drag.moved&&drag.mode==="multi") svg.setPointerCapture(event.pointerId);
+  drag.moved=true;
+  if(drag.mode==="pan") {
+    const {x,y,w,h}=drag.view;
+    toolState.center={x:x+w/2-dx,y:y+h/2-dy};
+    svg.setAttribute("viewBox",[x-dx,y-dy,w,h].join(" "));
+    return;
+  }
+  if(drag.mode==="wall") {
+    const start=toolState.point||snapPoint(drag.from), end=snapPoint(p);
+    const b=Math.abs(end.x-start.x)>=Math.abs(end.y-start.y)?{x:end.x,y:start.y}:{x:start.x,y:end.y};
+    draw(groups(),true);
+    svg.insertAdjacentHTML("beforeend",dimension(start,b,cm(Math.hypot(b.x-start.x,b.y-start.y))+" cm"));
+    return;
+  }
+  selected=drag.item.id;
+  const origin=drag.origins[0], next=snapPoint({x:origin.x+dx,y:origin.y+dy},drag.item.id,drag.item);
+  for(const o of drag.origins) {
+    o.item.x=cm(limit(o.x+next.x-origin.x,-5000,5000));
+    o.item.y=cm(limit(o.y+next.y-origin.y,-5000,5000));
+  }
+  results=[];
+  draw(groups(),true);
+});
+let suppressClick=false;
+svg.addEventListener("pointerup",event=>{
+  if(drag?.id!==event.pointerId) return;
+  const {item,moved,mode,matrix,from}=drag;
+  drag=null;
+  if(!moved&&mode==="multi") return;
+  if(!moved&&["wall","pan"].includes(mode)) return;
+  suppressClick=true;
+  setTimeout(()=>{suppressClick=false;},0);
+  if(mode==="wall") {
+    const start=toolState.point||snapPoint(from);
+    const end=snapPoint(new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix));
+    toolState.point=null;
+    addWall(start,end);
+  } else if(mode==="pan") render();
+  else {
+    selected=item.id;
+    if(!toolState.multi.has(item.id)) toolState.multi.clear();
+    if(moved) edit();
+    else render();
+  }
+});
+svg.addEventListener("pointercancel",event=>{
+  if(drag?.id!==event.pointerId) return;
+  for(const o of drag.origins) {o.item.x=o.x;o.item.y=o.y;}
+  toolState.center=drag.center;
+  drag=null;render(true);
+});
+svg.addEventListener("click",event=>{
+  if(suppressClick) return;
+  if(choosing) {
+    const p=coords(event), {rooms}=groups();
+    if(!rooms.some(r=>inside(p,r))) {notify("請選擇房間內的起終點。");return;}
+    endpoints.push({x:cm(p.x),y:cm(p.y)});
+    if(endpoints.length===2) choosing=false;
+    render(true);
+    return;
+  }
+  if(toolClick(event)) return;
+  const route=event.target.closest("[data-path]");
+  if(route){pick(route);return;}
+  const target=event.target.closest("[data-id]");
+  if(target){selected=target.dataset.id;render();}
+});
+el("route").onclick=()=>{toolState.mode="select";toolState.point=null;endpoints=[];choosing=true;render(true);};
+el("clear-route").onclick=()=>{endpoints=[];choosing=false;render(true);};
+el("objects").onchange=event=>{selected=event.target.value;render();};
+el("checks").onchange=event=>{if(event.target.id==="check-door"){checkedDoor=event.target.value;render(true);}};
+el("checks").onclick=event=>{const target=event.target.closest("[data-path]");if(target) pick(target);};
+el("editor").onchange=event=>{
+  const input=event.target, field=input.dataset.field, item=current();
+  if(!field||!item) return;
+  if(numberLimits[field] && (!input.validity.valid || input.value==="")) {input.reportValidity();editor();return;}
+  if(item.type==="room"&&(["nw","nh"].includes(field)&&Number(input.value)>=item[field==="nw"?"w":"h"]||["w","h"].includes(field)&&Number(input.value)<=(item[field==="w"?"nw":"nh"]||0))){notify("缺角須小於空間總尺寸。");editor();return;}
+  item[field]=input.type==="checkbox"?input.checked:numberLimits[field]||field==="swing"?Number(input.value):input.value;
+  edit();
+};
+el("editor").onclick=event=>{
+  if(event.target.id!=="remove") return;
+  project.items=project.items.filter(o=>o.id!==selected); selected=null;edit();
+};
+document.querySelector(".toolbar").onclick=event=>{
+  const type=event.target.dataset.add;
+  if(!type) return;
+  if(project.items.length>=100){notify("每份專案最多 100 個物件。");return;}
+  const room=project.items.find(o=>o.id===selected&&o.type==="room")||project.items.find(o=>o.type==="room");
+  const x=room?room.x:0,y=room?room.y:0;
+  const id=globalThis.crypto?.randomUUID?.() || Date.now()+"-"+Math.random();
+  const item={id,type,name:kinds[type],x,y,...defaults[type]};
+  if(type==="room"&&room) item.x=limit(bounds(groups().rooms).x+bounds(groups().rooms).w,-5000,5000);
+  if(type==="door"&&room) {item.x=room.x+room.w;item.y=room.y+Math.min(20,Math.max(0,room.h-1));item.w=Math.min(item.w,Math.max(1,room.y+room.h-item.y));checkedDoor=id;}
+  item.x=limit(item.x,-5000,5000);
+  project.items.push(item);selected=id;edit();
+};
+el("project").onchange=event=>{project.name=event.target.value.trim()||"未命名專案";edit();};
+function replace(data) {
+  project=data;selected=null;checkedDoor=null;choosing=false;endpoints=[];Object.assign(toolState,{mode:"select",point:null,measure:null,zoom:1,center:null});toolState.multi.clear();edit();
+}
+el("new").onclick=()=>{if(confirm("建立空白專案？可先儲存目前專案檔。")) replace({version:1,name:"未命名專案",items:[]});};
+el("import").onclick=()=>el("file").click();
+el("file").onchange=async event=>{
+  const file=event.target.files[0];event.target.value="";
+  if(!file) return;
+  try {
+    if(file.size>1024*1024) throw Error();
+    const data=validate(JSON.parse(await file.text()));
+    if(confirm("開啟專案並取代目前畫面？")) replace(data);
+  } catch {notify("無法開啟。請使用工具匯出的專案 JSON。");}
+};
+function download(text, ext, mime) {
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  const link=document.createElement("a");
+  link.href=url;link.download=(project.name.replace(/[\\/:*?"<>|]/g,"-")||"平面圖")+"."+ext;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+el("save").onclick=()=>download(JSON.stringify(project,null,2),"json","application/json");
+el("print").onclick=()=>{
+  const {zoom,center}=toolState;
+  toolState.zoom=1;toolState.center=null;draw(groups());
+  try {window.print();}
+  finally {toolState.zoom=zoom;toolState.center=center;draw(groups());updateTools(groups());}
+};
+el("csv").onclick=()=>{
+  const cell=value=>{
+    let string=String(value);
+    if(/^[\s]*[=+@-]/.test(string)) string="'"+string;
+    return '"'+string.replaceAll('"','""')+'"';
+  };
+  const rows=[["品名","寬 cm","深 cm","數量","商品網址"],...project.items.filter(o=>o.type==="furniture").map(o=>[o.name,o.w,o.h,o.qty,safeURL(o.url)])];
+  download("\uFEFF"+rows.map(row=>row.map(cell).join(",")).join("\r\n"),"csv","text/csv;charset=utf-8");
+};
+setupTools();
+render(true);
+
+
+
+
+</script>
+</body>
+</html>
