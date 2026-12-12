@@ -136,7 +136,7 @@ function editor() {
   if(el("editor").dataset.object===editorKey){syncFields(item);return;}
   el("editor").dataset.object=editorKey;
   el("editor").innerHTML=`<div class="fields">${editFields(item).map(field=>{
-    const value=item[field]??(["notes","url"].includes(field)?"":0), label=field==="w"&&item.fixture&&["window","fullWindow"].includes(item.fixture)?"窗寬 cm":field==="w"?({door:"門扇寬度",wall:"牆長",label:"文字大小"}[item.type]||fields[field]):fields[field];
+    const value=item[field]??(["notes","url"].includes(field)?"":field==="elevation"?(item.type==="wall"?project.wallHeight??260:defaultElevation(item)):0), label=field==="w"&&item.fixture&&["window","fullWindow"].includes(item.fixture)?"窗寬 cm":field==="w"?({door:"門扇寬度",wall:"牆長",label:"文字大小"}[item.type]||fields[field]):fields[field];
     if(["estimated","facing"].includes(field)) return `<label class="wide"><input type="checkbox" data-field="${field}" ${value?"checked":""}>${label}</label>`;
     if(field==="swing" || field==="angle"&&(["door","wall"].includes(item.type)||item.fixture)) {
       const options=field==="swing"?[[1,"順時針"],[-1,"逆時針"]]:(item.type==="wall"||item.fixture)?[[0,"水平"],[90,"垂直"]]:[[0,"向右"],[90,"向下"],[180,"向左"],[270,"向上"]];
@@ -207,6 +207,7 @@ function render(rebuildRoutes=false) {
   checks(model);
   shopping();
   updateUpgrade(model);
+  refreshOverview(model);
   el("route").setAttribute("aria-pressed",choosing);
   el("clear-route").hidden=!choosing&&!endpoints.length;
   el("project").value=project.name;
@@ -390,4 +391,5 @@ el("csv").onclick=()=>{
 };
 setupTools();
 setupUpgrade();
+setupOverview();
 render(true);

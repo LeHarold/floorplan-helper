@@ -6,13 +6,17 @@
 <title>尺度｜平面圖小幫手</title>
 <link rel="stylesheet" href="dist/style.css">
 <script defer src="dist/geometry.js"></script>
-<script defer src="dist/tools.js"></script><script defer src="dist/upgrade.js"></script><script defer src="dist/app.js"></script>
+<script defer src="dist/tools.js"></script><script defer src="dist/upgrade.js"></script><script defer src="dist/overview.js"></script><script defer src="dist/app.js"></script>
+<meta name="theme-color" content="#142f38">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script defer src="pwa.js"></script>
 </head>
 <body>
 <header class="top"><div class="brand"><span class="logo">◫</span><div><strong>尺度</strong><small>平面圖小幫手</small></div></div><button id="more" aria-expanded="false" aria-controls="project-actions">專案 ⋯</button><div class="actions" id="project-actions"><button id="new">新增空白</button><button id="import">開啟專案</button><button id="save">儲存專案</button><button id="library-open">專案與方案</button><button id="export-svg">SVG</button><button id="export-png">PNG</button><button id="print" class="primary">輸出 PDF</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
 <main>
 <div class="title"><div><label for="project">專案名稱</label><input id="project" maxlength="80"></div><span id="status" role="status"></span></div>
-<div class="work">
+<nav class="view-tabs" aria-label="專案檢視"><button id="edit-view" aria-pressed="true">平面編輯</button><button id="overview-view" aria-pressed="false">3D 與空間總覽</button></nav><div class="work" id="editor-view">
 <section class="drawing" aria-label="平面圖">
 <div class="toolbar"><button data-add="room">＋ 空間</button><button data-add="furniture">＋ 家具</button><button data-add="block">＋ 突出物</button><button data-add="door">＋ 門</button><button id="route">選取起終點</button><button id="clear-route" hidden>清除路線</button></div>
 <div class="toolbar extra" aria-label="繪圖工具">
@@ -47,7 +51,7 @@
 <section class="panel"><h2>尺寸與通行</h2><div id="measurements"></div><div id="checks"></div><div id="area"></div></section>
 </aside>
 </div>
-<div id="print-meta"></div><section class="panel shopping"><div class="section-title"><h2>家具清單</h2><button id="csv">匯出 CSV</button></div><div id="shopping"></div></section>
-</main><div id="toast" role="alert" hidden></div><dialog id="library"><div class="section-title"><h2>本機專案與配置方案</h2><button id="library-close">關閉</button></div><div class="actions"><button id="library-save">收藏目前專案</button><button id="layout-add">複製為新方案</button></div><div id="layouts"></div><div id="library-list"></div></dialog>
+<div id="print-meta"></div><section class="panel shopping" id="shopping-panel"><div class="section-title"><h2>家具清單</h2><button id="csv">匯出 CSV</button></div><div id="shopping"></div></section>
+<section id="overview" hidden aria-label="3D 與空間總覽"><section class="panel model-panel"><div class="section-title"><h2>3D 空間模型</h2><button id="capture-3d">加入 3D 截圖</button></div><div id="camera-rooms" class="overview-actions"></div><div class="model-controls"><button id="orbit-mode" aria-pressed="true">旋轉</button><button id="pan-mode" aria-pressed="false">平移</button><button id="model-minus" aria-label="縮小 3D">−</button><button id="model-plus" aria-label="放大 3D">＋</button><button id="model-home">重設視角</button><label><input id="model-walls" type="checkbox" checked>顯示牆面</label><label><input id="model-cutaway" type="checkbox" checked>剖切牆面</label><label>預設牆高 cm<input id="model-height" type="number" min="30" max="800" value="260"></label></div><canvas id="model-canvas" tabindex="0" aria-label="互動 3D 模型，可用方向鍵旋轉與加減鍵縮放"></canvas><p class="model-help">拖曳旋轉或平移，滾輪或雙指縮放。點選房間可聚焦。</p></section><section class="panel plan-overview"><div class="section-title"><h2>比例 2D 平面總覽</h2><button id="capture-2d">加入 2D 圖</button></div><img id="overview-plan" alt="目前配置的比例平面圖"></section><section class="panel"><h2>空間分區</h2><div id="zone-cards" class="overview-cards"></div></section><section class="panel"><div class="section-title"><h2>2D／3D 圖集</h2><label class="gallery-upload">加入參考圖片<input type="file" id="gallery-import" accept="image/png,image/jpeg,image/webp" multiple></label></div><div class="overview-actions" id="gallery-filters"></div><div class="overview-cards" id="gallery-cards"></div></section></section><dialog id="gallery-lightbox"><div class="section-title"><h2 id="gallery-caption"></h2><button id="gallery-close">關閉</button></div><img id="gallery-large" alt=""><div class="actions"><button id="gallery-prev">上一張</button><button id="gallery-next">下一張</button></div></dialog></main><div id="toast" role="alert" hidden></div><dialog id="library"><div class="section-title"><h2>本機專案與配置方案</h2><button id="library-close">關閉</button></div><div class="actions"><button id="library-save">收藏目前專案</button><button id="layout-add">複製為新方案</button></div><div id="layouts"></div><div id="library-list"></div></dialog>
 </body>
 </html>

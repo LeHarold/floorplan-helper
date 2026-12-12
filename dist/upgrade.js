@@ -27,7 +27,7 @@ function projectExtras(data){
     if(!record||typeof record.id!=="string"||typeof record.name!=="string") return [];
     try{return [{id:record.id,name:record.name.slice(0,80),data:validate({...record.data,layouts:[]})}];}catch{return [];}
   }):[];
-  return {centerRotation:true,background:cleanImage(data.background),layouts,activeLayout:typeof data.activeLayout==="string"?data.activeLayout:"main"};
+  return {...overviewExtras(data),centerRotation:true,background:cleanImage(data.background),layouts,activeLayout:typeof data.activeLayout==="string"?data.activeLayout:"main"};
 }
 function itemExtras(result,raw,data){
   if(["block","furniture"].includes(result.type)&&!data.centerRotation&&result.angle){
@@ -47,10 +47,12 @@ function itemExtras(result,raw,data){
     result.angle=raw.angle===90?90:0;
     result.sill=Number.isFinite(raw.sill)?limit(raw.sill,0,500):0;
   }
+  if(Number.isFinite(raw.elevation)&&raw.elevation>=1&&raw.elevation<=800)result.elevation=raw.elevation;
   return result;
 }
 function editFields(item){
-  if(item.type==="furniture") return [...types.furniture,"price","notes","clearance","facing"];
+  if(item.type==="furniture") return [...types.furniture,"price","notes","clearance","facing","elevation"];
+  if(item.type==="block"||item.type==="wall")return [...types[item.type],"elevation"];
   if(item.type==="door"&&item.variant==="slide") return types.door.filter(f=>!["max","swing"].includes(f));
   if(item.fixture) return [...types.label,...(["window","fullWindow"].includes(item.fixture)?["angle","sill"]:[])];
   return types[item.type];
@@ -59,7 +61,7 @@ function syncFields(item){
   for(const input of el("editor").querySelectorAll("[data-field]")){
     if(input===document.activeElement||input.hasAttribute("aria-invalid")) continue;
     if(input.type==="checkbox") input.checked=!!item[input.dataset.field];
-    else input.value=item[input.dataset.field]??(["url","notes"].includes(input.dataset.field)?"":0);
+    else input.value=item[input.dataset.field]??(["url","notes"].includes(input.dataset.field)?"":input.dataset.field==="elevation"?(item.type==="wall"?project.wallHeight??260:defaultElevation(item)):0);
   }
 }
 function fieldError(input,message){

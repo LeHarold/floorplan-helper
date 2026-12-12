@@ -8,6 +8,7 @@
 :root{font-family:system-ui,"Microsoft JhengHei",sans-serif;color:#192931;background:#edf2f3;--ink:#163b41;--line:#d7e2e2;--accent:#0e675e;--muted:#4d666a}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,select{font:inherit}button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--ink);cursor:pointer;min-height:42px}button:hover,button[aria-pressed=true]{background:#d7ece8;border-color:#79a99e}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #088273;outline-offset:2px}.top{padding:13px max(18px,calc((100vw - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;background:#142f38;color:#fff}.brand{display:flex;gap:12px;align-items:center;white-space:nowrap}.brand strong{display:block;font-size:21px;letter-spacing:.16em}.brand small{color:#b7d6d8}.logo{background:#a2e0cf;color:#15373a;border-radius:10px;font-size:26px;line-height:42px;text-align:center;width:42px}.actions,.toolbar{display:flex;gap:7px;flex-wrap:wrap}.primary{background:#a2e0cf;border-color:#a2e0cf;font-weight:750}main{max-width:1480px;margin:auto;padding:20px}.title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:15px}.title input{font-size:23px;font-weight:750;max-width:100%;background:transparent;border-color:transparent;padding-left:0}.title input:hover{border-color:var(--line)}#status{font-size:14px;color:var(--muted)}.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:15px;align-items:start}.drawing,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.toolbar{padding:12px;border-bottom:1px solid var(--line)}.paper{background:#e8eff0}svg{display:block;width:100%;height:clamp(440px,65vh,780px);touch-action:pan-y}svg.dragging{touch-action:none}svg text{pointer-events:none;user-select:none}svg [data-id]{cursor:pointer}svg [data-move]{touch-action:none;cursor:grab}footer{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;color:var(--muted);font-size:14px}aside{display:grid;gap:15px}.panel{padding:15px}h2{margin:0 0 12px;font-size:18px;color:var(--ink)}label{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}input,select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:7px;padding:7px;color:var(--ink);background:#fbfdfd}input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle;margin-right:7px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0}.wide{grid-column:1/-1}.danger{color:#a03825}.note{padding:9px 10px;background:#edf6f4;border-radius:8px;margin:7px 0;font-size:14px}.warning{background:#fff0e5}.pick{width:100%;text-align:left;margin-top:5px}.shopping{margin-top:15px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}a{color:var(--accent)}@media(max-width:760px){.top,.title{align-items:flex-start}.top{flex-direction:column}.actions button,.toolbar button{padding:7px 9px}main{padding:10px}.work{grid-template-columns:1fr}svg{height:clamp(350px,55vh,520px)}.title input{font-size:20px}}@media print{body{background:white}.top{color:#192931;background:white;padding:0}.brand small{color:#192931}main{padding:0}.work{display:block}.actions,.toolbar,footer,aside .panel:first-child,.section-title button,.pick,#status{display:none!important}.panel,.drawing{break-inside:avoid;margin:8px 0}.paper svg{height:128mm}.title input{padding:0}}
 .extra{align-items:center}.extra output{min-width:42px;text-align:center;font-size:.875rem}.setup summary{cursor:pointer;color:var(--ink);font-weight:650}.library{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}.library .actions{margin-top:7px}.paper [data-selected]{filter:drop-shadow(0 0 2px #0e887c)}.paper svg[data-mode="wall"],.paper svg[data-mode="measure"],.paper svg[data-mode="label"]{cursor:crosshair;touch-action:none}.paper svg[data-mode="pan"]{cursor:grab;touch-action:none}.paper svg[data-mode="pan"]:active{cursor:grabbing}.paper svg[data-mode="route"] [data-id],.paper svg[data-mode="measure"] [data-id],.paper svg[data-mode="wall"] [data-id]{cursor:crosshair}#print-meta{display:none}#measurements:empty{display:none}@media print{aside .setup,aside .panel:has(#editor){display:none!important}#print-meta{display:block;color:#263e43;margin:4px 0;white-space:pre-wrap}.screen-only{display:none!important}}
 [hidden]{display:none!important}#more{display:none}.paper{position:relative}.paper svg{height:clamp(355px,60dvh,730px)}#canvas-guide{position:absolute;top:10px;left:10px;right:10px;z-index:2;padding:8px 12px;border-radius:8px;background:#153b45;color:white;pointer-events:none}#empty{position:absolute;inset:50% auto auto 50%;width:min(340px,90%);transform:translate(-50%,-50%);z-index:2;background:white;padding:16px;border-radius:12px;box-shadow:0 4px 22px #15394724}#empty .actions,#object-actions,#batch{margin-top:8px}#field-error{color:#a33825;margin:6px 0;font-size:.9rem}#field-error:empty{display:none}[aria-invalid=true]{border:2px solid #b74430!important;background:#fff4ef!important}#toast{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100vw - 28px);width:max-content;background:#812c21;color:white;padding:10px 16px;border-radius:9px;box-shadow:0 4px 20px #0004}dialog{width:min(560px,calc(100vw - 22px));max-height:82dvh;border:1px solid var(--line);border-radius:12px;color:var(--ink);z-index:5}dialog::backdrop{background:#102a34a0}#status{white-space:nowrap}.paper svg[data-mode=calibrate],.paper svg[data-mode=background],.paper svg[data-mode=multi],.paper svg[data-mode=route]{touch-action:none}.paper svg[data-mode=calibrate],.paper svg[data-mode=route]{cursor:crosshair}.paper svg[data-mode=background]{cursor:grab}.toolbar button{white-space:nowrap}.drawing{min-width:0}.setup .fields input[type=file]{min-width:0}@media(min-width:1025px){.drawing{position:sticky;top:0}}@media(max-width:1024px){.work{grid-template-columns:minmax(0,1fr)}.toolbar{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}.toolbar>*{flex:none}.title>div{min-width:0}}@media(max-width:600px){.top{flex-direction:row;position:relative;align-items:center;padding:8px 12px}.top #more{display:block}.top #project-actions{display:none}.top #project-actions.expanded{position:absolute;display:grid;grid-template-columns:1fr 1fr;right:10px;top:60px;z-index:8;background:#e6f2f0;padding:8px;border-radius:9px;box-shadow:0 5px 20px #0003}.toolbar{padding:7px}.title{margin-bottom:5px}.title input{min-height:34px}.paper svg{height:clamp(300px,54dvh,520px)}footer{font-size:12px;flex-wrap:wrap}}@media print{.drawing{position:static}.paper svg{height:128mm}.screen-only,#more,#canvas-guide,#empty,#toast,dialog{display:none!important}}
+.view-tabs,.overview-actions,.model-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.view-tabs{margin:0 0 12px}.view-tabs [aria-pressed=true]{background:#184f56;color:#fff;border-color:#184f56}#overview{display:grid;gap:14px}#overview .section-title h2{margin:0}.model-controls{margin:10px 0}.model-controls label{display:flex;align-items:center;gap:6px;margin:0}.model-controls input[type=number]{width:78px}.model-controls input[type=checkbox]{margin:0}.overview-actions{margin:10px 0}#model-canvas{display:block;width:100%;height:clamp(330px,55dvh,680px);touch-action:none;border:1px solid #c4d5d5;border-radius:10px;cursor:grab}#model-canvas:active{cursor:grabbing}.model-help{font-size:.9rem;color:#43606a;margin-bottom:0}#overview-plan{width:100%;height:clamp(220px,50dvh,620px);object-fit:contain;background:#edf3f3;border-radius:10px;margin-top:10px}.overview-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.zone-card,.gallery-card{border:1px solid #d5e3e2;border-radius:10px;overflow:hidden;background:#f6faf9}.zone-card,.gallery-details{padding:12px}.zone-card p{margin:8px 0}.zone-card textarea{display:block;width:100%;min-height:58px;margin-top:5px;font:inherit;border:1px solid #b7cbcc;border-radius:7px;padding:6px;color:#23434a;resize:vertical}.gallery-upload{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0}.gallery-upload input{max-width:225px;height:auto}.image-preview{display:block;width:100%;padding:0;border:0;border-radius:0;background:#e5ecec}.image-preview img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain}.gallery-details label{margin-top:8px}.gallery-details .actions{margin-top:8px}#gallery-lightbox{width:min(1060px,calc(100vw - 24px));max-height:94dvh}#gallery-large{display:block;width:100%;max-height:74dvh;object-fit:contain;margin:10px 0;background:#e7f0ee}@media(max-width:620px){#model-canvas{height:46dvh;min-height:270px}#overview .section-title{flex-wrap:wrap}.model-controls button{min-width:42px}.overview-actions{flex-wrap:nowrap;overflow:auto}.overview-actions button{white-space:nowrap}}@media print{.view-tabs,#overview,#gallery-lightbox{display:none!important}}
 </style>
 
 
@@ -16,7 +17,7 @@
 <header class="top"><div class="brand"><span class="logo">◫</span><div><strong>尺度</strong><small>平面圖小幫手</small></div></div><button id="more" aria-expanded="false" aria-controls="project-actions">專案 ⋯</button><div class="actions" id="project-actions"><button id="new">新增空白</button><button id="import">開啟專案</button><button id="save">儲存專案</button><button id="library-open">專案與方案</button><button id="export-svg">SVG</button><button id="export-png">PNG</button><button id="print" class="primary">輸出 PDF</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
 <main>
 <div class="title"><div><label for="project">專案名稱</label><input id="project" maxlength="80"></div><span id="status" role="status"></span></div>
-<div class="work">
+<nav class="view-tabs" aria-label="專案檢視"><button id="edit-view" aria-pressed="true">平面編輯</button><button id="overview-view" aria-pressed="false">3D 與空間總覽</button></nav><div class="work" id="editor-view">
 <section class="drawing" aria-label="平面圖">
 <div class="toolbar"><button data-add="room">＋ 空間</button><button data-add="furniture">＋ 家具</button><button data-add="block">＋ 突出物</button><button data-add="door">＋ 門</button><button id="route">選取起終點</button><button id="clear-route" hidden>清除路線</button></div>
 <div class="toolbar extra" aria-label="繪圖工具">
@@ -51,8 +52,8 @@
 <section class="panel"><h2>尺寸與通行</h2><div id="measurements"></div><div id="checks"></div><div id="area"></div></section>
 </aside>
 </div>
-<div id="print-meta"></div><section class="panel shopping"><div class="section-title"><h2>家具清單</h2><button id="csv">匯出 CSV</button></div><div id="shopping"></div></section>
-</main><div id="toast" role="alert" hidden></div><dialog id="library"><div class="section-title"><h2>本機專案與配置方案</h2><button id="library-close">關閉</button></div><div class="actions"><button id="library-save">收藏目前專案</button><button id="layout-add">複製為新方案</button></div><div id="layouts"></div><div id="library-list"></div></dialog>
+<div id="print-meta"></div><section class="panel shopping" id="shopping-panel"><div class="section-title"><h2>家具清單</h2><button id="csv">匯出 CSV</button></div><div id="shopping"></div></section>
+<section id="overview" hidden aria-label="3D 與空間總覽"><section class="panel model-panel"><div class="section-title"><h2>3D 空間模型</h2><button id="capture-3d">加入 3D 截圖</button></div><div id="camera-rooms" class="overview-actions"></div><div class="model-controls"><button id="orbit-mode" aria-pressed="true">旋轉</button><button id="pan-mode" aria-pressed="false">平移</button><button id="model-minus" aria-label="縮小 3D">−</button><button id="model-plus" aria-label="放大 3D">＋</button><button id="model-home">重設視角</button><label><input id="model-walls" type="checkbox" checked>顯示牆面</label><label><input id="model-cutaway" type="checkbox" checked>剖切牆面</label><label>預設牆高 cm<input id="model-height" type="number" min="30" max="800" value="260"></label></div><canvas id="model-canvas" tabindex="0" aria-label="互動 3D 模型，可用方向鍵旋轉與加減鍵縮放"></canvas><p class="model-help">拖曳旋轉或平移，滾輪或雙指縮放。點選房間可聚焦。</p></section><section class="panel plan-overview"><div class="section-title"><h2>比例 2D 平面總覽</h2><button id="capture-2d">加入 2D 圖</button></div><img id="overview-plan" alt="目前配置的比例平面圖"></section><section class="panel"><h2>空間分區</h2><div id="zone-cards" class="overview-cards"></div></section><section class="panel"><div class="section-title"><h2>2D／3D 圖集</h2><label class="gallery-upload">加入參考圖片<input type="file" id="gallery-import" accept="image/png,image/jpeg,image/webp" multiple></label></div><div class="overview-actions" id="gallery-filters"></div><div class="overview-cards" id="gallery-cards"></div></section></section><dialog id="gallery-lightbox"><div class="section-title"><h2 id="gallery-caption"></h2><button id="gallery-close">關閉</button></div><img id="gallery-large" alt=""><div class="actions"><button id="gallery-prev">上一張</button><button id="gallery-next">下一張</button></div></dialog></main><div id="toast" role="alert" hidden></div><dialog id="library"><div class="section-title"><h2>本機專案與配置方案</h2><button id="library-close">關閉</button></div><div class="actions"><button id="library-save">收藏目前專案</button><button id="layout-add">複製為新方案</button></div><div id="layouts"></div><div id="library-list"></div></dialog>
 <script>
 "use strict";
 
@@ -556,7 +557,7 @@ function projectExtras(data){
     if(!record||typeof record.id!=="string"||typeof record.name!=="string") return [];
     try{return [{id:record.id,name:record.name.slice(0,80),data:validate({...record.data,layouts:[]})}];}catch{return [];}
   }):[];
-  return {centerRotation:true,background:cleanImage(data.background),layouts,activeLayout:typeof data.activeLayout==="string"?data.activeLayout:"main"};
+  return {...overviewExtras(data),centerRotation:true,background:cleanImage(data.background),layouts,activeLayout:typeof data.activeLayout==="string"?data.activeLayout:"main"};
 }
 function itemExtras(result,raw,data){
   if(["block","furniture"].includes(result.type)&&!data.centerRotation&&result.angle){
@@ -576,10 +577,12 @@ function itemExtras(result,raw,data){
     result.angle=raw.angle===90?90:0;
     result.sill=Number.isFinite(raw.sill)?limit(raw.sill,0,500):0;
   }
+  if(Number.isFinite(raw.elevation)&&raw.elevation>=1&&raw.elevation<=800)result.elevation=raw.elevation;
   return result;
 }
 function editFields(item){
-  if(item.type==="furniture") return [...types.furniture,"price","notes","clearance","facing"];
+  if(item.type==="furniture") return [...types.furniture,"price","notes","clearance","facing","elevation"];
+  if(item.type==="block"||item.type==="wall")return [...types[item.type],"elevation"];
   if(item.type==="door"&&item.variant==="slide") return types.door.filter(f=>!["max","swing"].includes(f));
   if(item.fixture) return [...types.label,...(["window","fullWindow"].includes(item.fixture)?["angle","sill"]:[])];
   return types[item.type];
@@ -588,7 +591,7 @@ function syncFields(item){
   for(const input of el("editor").querySelectorAll("[data-field]")){
     if(input===document.activeElement||input.hasAttribute("aria-invalid")) continue;
     if(input.type==="checkbox") input.checked=!!item[input.dataset.field];
-    else input.value=item[input.dataset.field]??(["url","notes"].includes(input.dataset.field)?"":0);
+    else input.value=item[input.dataset.field]??(["url","notes"].includes(input.dataset.field)?"":input.dataset.field==="elevation"?(item.type==="wall"?project.wallHeight??260:defaultElevation(item)):0);
   }
 }
 function fieldError(input,message){
@@ -1035,6 +1038,328 @@ function clearanceReport(model){
 }
 "use strict";
 
+const galleryKinds={plan:"2D 平面圖",model:"3D 模型",reference:"參考照片"};
+const camera={yaw:-.62,pitch:.6,zoom:1,dx:0,dy:0,room:null,mode:"orbit"};
+const galleryState={kind:"all",id:null};
+const modelPointers=new Map();
+let modelResize;
+function overviewExtras(data){
+  const zones=Object.create(null);
+  for(const [id,notes] of Object.entries(data.zones??{}).slice(0,100)){
+    if(typeof notes==="string")zones[id]=notes.slice(0,500);
+  }
+  const gallery=Array.isArray(data.gallery)?data.gallery.slice(0,10).flatMap(item=>{
+    if(!item||typeof item.id!=="string"||!Object.hasOwn(galleryKinds,item.kind)||typeof item.src!=="string"||item.src.length>350000||
+      !/^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(item.src))return [];
+    return [{id:item.id,kind:item.kind,src:item.src,title:String(item.title??"").slice(0,100)}];
+  }):[];
+  return {zones,gallery,wallHeight:Number.isFinite(data.wallHeight)?limit(data.wallHeight,30,800):260};
+}
+function resetCamera(){
+  Object.assign(camera,{yaw:-.62,pitch:.6,zoom:1,dx:0,dy:0,room:null});
+}
+function defaultElevation(item){
+  if(item.type==="block")return 110;
+  if(/冰箱|衣櫃/.test(item.name))return 180;
+  if(/沙發|單椅|餐椅/.test(item.name))return 85;
+  if(/床/.test(item.name))return 55;
+  if(/茶几|電視櫃/.test(item.name))return 48;
+  return 75;
+}
+function sceneFaces(model){
+  const faces=[];
+  function surface(points,height,color){
+    faces.push({points:points.map(p=>({...p,z:height})),color,stroke:"#517077"});
+  }
+  function prism(points,height,color,side,base=0){
+    for(let i=0;i<points.length;i++){
+      const a=points[i],b=points[(i+1)%points.length];
+      faces.push({points:[{...a,z:base},{...b,z:base},{...b,z:base+height},{...a,z:base+height}],color:side,stroke:"#557278"});
+    }
+    surface(points,base+height,color);
+  }
+  function along(a,b,width,h,color,side,base=0){
+    const length=Math.hypot(b.x-a.x,b.y-a.y);
+    if(length<.01)return;
+    const x=(b.y-a.y)*width/(2*length),y=(a.x-b.x)*width/(2*length);
+    prism([{x:a.x+x,y:a.y+y},{x:b.x+x,y:b.y+y},{x:b.x-x,y:b.y-y},{x:a.x-x,y:a.y-y}],h,color,side,base);
+  }
+  for(const room of model.rooms)surface(corners(room),0,room.id===camera.room?"#c5e4da":"#e5ddce");
+  if(el("model-walls").checked){
+    for(const [a,b] of model.lines){
+      const custom=model.manual.find(w=>gap(a,w,tip(w))<.01&&gap(b,w,tip(w))<.01);
+      const wall=custom?.elevation??project.wallHeight??260;
+      along(a,b,5,el("model-cutaway").checked?Math.min(wall,95):wall,"#a6bfc2","#bcd0d1");
+    }
+    for(const o of project.items.filter(i=>["window","fullWindow"].includes(i.fixture))){
+      along(o,tip(o),7,o.fixture==="window"?90:195,"#83c3d3","#84aebd",o.sill??0);
+    }
+  }
+  for(const object of model.obstacles){
+    const height=object.elevation??defaultElevation(object);
+    const furniture=object.type==="furniture";
+    prism(corners(object),height,furniture?"#74a995":"#a2aeb5",furniture?"#568475":"#7c919c");
+  }
+  for(const door of model.doors){
+    for(const [a,b] of doorLines(door,model.openings[door.id].max))along(a,b,3,Math.min(project.wallHeight??260,205),"#c69973","#b68460");
+  }
+  return faces;
+}
+function drawModel(model=groups()){
+  const canvas=el("model-canvas"),rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const ratio=Math.min(2,window.devicePixelRatio||1);
+  const width=Math.round(rect.width*ratio),height=Math.round(rect.height*ratio);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  const ctx=canvas.getContext("2d");
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  const w=rect.width,h=rect.height;
+  ctx.fillStyle="#eaf2f2";ctx.fillRect(0,0,w,h);
+  const faces=sceneFaces(model);
+  if(!faces.length){
+    ctx.fillStyle="#355963";ctx.textAlign="center";ctx.font="16px system-ui";ctx.fillText("先在平面編輯加入空間或家具",w/2,h/2);return;
+  }
+  const room=model.layouts.find(r=>r.id===camera.room);
+  const all=faces.flatMap(f=>f.points);
+  const xy=room?roomOutline(room):all;
+  const xs=xy.map(p=>p.x),ys=xy.map(p=>p.y);
+  const center={x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2};
+  const c=Math.cos(camera.yaw),s=Math.sin(camera.yaw),cp=Math.cos(camera.pitch),sp=Math.sin(camera.pitch);
+  const projectPoint=p=>{
+    const x=p.x-center.x,y=p.y-center.y;
+    const depth=x*s+y*c;
+    return {x:x*c-y*s,y:depth*sp-p.z*cp,d:depth*cp+p.z*sp};
+  };
+  const projected=faces.map(f=>{
+    const points=f.points.map(projectPoint);
+    return {...f,points,depth:points.reduce((sum,p)=>sum+p.d,0)/points.length};
+  }).sort((a,b)=>a.depth-b.depth);
+  const fitting=(room?[...xy.map(p=>({...p,z:0})),...xy.map(p=>({...p,z:Math.min(project.wallHeight??260,240)}))]:all).map(projectPoint);
+  const span=(key)=>{const values=fitting.map(p=>p[key]);return [Math.min(...values),Math.max(...values)];};
+  const [left,right]=span("x"),[top,bottom]=span("y");
+  const scale=.86*Math.min(w/Math.max(right-left,1),h/Math.max(bottom-top,1))*camera.zoom;
+  for(const f of projected){
+    ctx.beginPath();
+    f.points.forEach((p,i)=>{
+      const x=w/2+camera.dx+(p.x-(left+right)/2)*scale,y=h/2+camera.dy+(p.y-(top+bottom)/2)*scale;
+      if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+    });
+    ctx.closePath();ctx.fillStyle=f.color;ctx.strokeStyle=f.stroke;ctx.lineWidth=.65;ctx.fill();ctx.stroke();
+  }
+}
+function getPlanImage(){
+  const previous={zoom:toolState.zoom,center:toolState.center};
+  const model=groups();
+  Object.assign(toolState,{zoom:1,center:null});
+  let copy;
+  try{draw(model);copy=svg.cloneNode(true);}
+  finally{Object.assign(toolState,previous);draw(model);}
+  for(const e of copy.querySelectorAll("[data-rotate],#tool-preview,#marquee"))e.remove();
+  copy.removeAttribute("tabindex");
+  const [, , w,h]=copy.getAttribute("viewBox").split(/\s+/).map(Number);
+  const scale=1000/Math.max(w,h);
+  copy.setAttribute("width",Math.max(1,Math.round(w*scale)));
+  copy.setAttribute("height",Math.max(1,Math.round(h*scale)));
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+}
+function renderZones(model){
+  const cards=model.layouts.map(r=>{
+    const area=roomParts(r).reduce((total,p)=>total+p.w*p.h,0);
+    const furniture=model.obstacles.filter(o=>roomParts(r).some(p=>inside({x:o.x+o.w/2,y:o.y+o.h/2},p)));
+    return '<article class="zone-card"><button data-room="'+escape(r.id)+'">'+escape(r.name)+'</button><p>'+r.w+' × '+r.h+' cm · '+(area/10000).toFixed(2)+' m² · '+(area/33057.851).toFixed(2)+' 坪</p><p>'+escape(furniture.map(o=>o.name).join("、")||"尚無家具")+'</p><label>分區備註<textarea data-zone="'+escape(r.id)+'" maxlength="500">'+escape(project.zones?.[r.id]??"")+'</textarea></label></article>';
+  });
+  if(!cards.length&&model.floor.length){
+    const area=model.floor.reduce((sum,r)=>sum+r.w*r.h,0);
+    cards.push('<article class="zone-card"><strong>手繪空間</strong><p>'+(area/10000).toFixed(2)+' m² · '+(area/33057.851).toFixed(2)+' 坪</p></article>');
+  }
+  el("zone-cards").innerHTML=cards.join("")||"<p>加入房間後，這裡會顯示空間分區。</p>";
+}
+function renderGallery(){
+  const images=project.gallery??[];
+  el("gallery-filters").innerHTML=Object.entries({all:"全部",...galleryKinds}).map(([kind,name])=>'<button data-gallery-kind="'+kind+'" aria-pressed="'+(galleryState.kind===kind)+'">'+name+(kind==="all"?"":" · "+images.filter(i=>i.kind===kind).length)+'</button>').join("");
+  el("gallery-cards").innerHTML=galleryImages().map(i=>'<article class="gallery-card"><button class="image-preview" data-image="'+escape(i.id)+'"><img loading="lazy" src="'+i.src+'" alt="'+escape(i.title)+'"></button><div class="gallery-details"><small>'+galleryKinds[i.kind]+'</small><label>圖名<input data-image-title="'+escape(i.id)+'" maxlength="100" value="'+escape(i.title)+'"></label><div class="actions"><button data-image="'+escape(i.id)+'">放大</button><button data-delete-image="'+escape(i.id)+'">移除</button></div></div></article>').join("")||"<p>可將目前的 2D 或 3D 檢視存入圖集，也可加入自己的參考照片。</p>";
+}
+function refreshOverview(model){
+  if(el("overview").hidden)return;
+  if(!model.layouts.some(o=>o.id===camera.room))camera.room=null;
+  el("model-height").value=project.wallHeight??260;
+  el("camera-rooms").innerHTML='<button data-room="" aria-pressed="'+!camera.room+'">全屋</button>'+model.layouts.map(o=>'<button data-room="'+escape(o.id)+'" aria-pressed="'+(o.id===camera.room)+'">'+escape(o.name)+'</button>').join("");
+  el("overview-plan").src=getPlanImage();
+  renderZones(model);
+  renderGallery();
+  drawModel(model);
+}
+function galleryImages(){
+  return (project.gallery??[]).filter(i=>galleryState.kind==="all"||galleryState.kind===i.kind);
+}
+function openImage(id){
+  const images=galleryImages(),index=images.findIndex(i=>i.id===id);
+  if(index<0)return;
+  const item=images[index];
+  galleryState.id=id;
+  el("gallery-large").src=item.src;
+  el("gallery-large").alt=item.title;
+  el("gallery-caption").textContent=item.title;
+  el("gallery-prev").disabled=index===0;
+  el("gallery-next").disabled=index===images.length-1;
+  if(!el("gallery-lightbox").open)el("gallery-lightbox").showModal();
+}
+function galleryMove(step){
+  const images=galleryImages(),next=images[images.findIndex(i=>i.id===galleryState.id)+step];
+  if(next)openImage(next.id);
+}
+function galleryRaster(image){
+  const canvas=document.createElement("canvas"),width=image.naturalWidth||image.width,height=image.naturalHeight||image.height;
+  const ratio=Math.min(1,960/Math.max(width,height));
+  canvas.width=Math.max(1,Math.round(width*ratio));canvas.height=Math.max(1,Math.round(height*ratio));
+  const ctx=canvas.getContext("2d");ctx.fillStyle="#f1f5f5";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL("image/jpeg",.76);
+}
+function addGallery(images){
+  const current=project.gallery??[];
+  const available=10-current.length;
+  if(!available||!images.length){showError("每個方案最多 10 張圖，請先移除不需要的圖片。");return;}
+  galleryState.kind="all";
+  project.gallery=[...current,...images.slice(0,available)];
+  edit();
+  if(images.length>available)showError("已加入可容納的圖片。每個方案最多 10 張。");
+}
+function readGalleryFile(file){
+  return new Promise((resolve,reject)=>{
+    if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>16000000){reject(Error());return;}
+    const url=URL.createObjectURL(file),image=new Image();
+    image.onload=()=>{try{resolve(galleryRaster(image));}catch(error){reject(error);}finally{URL.revokeObjectURL(url);}};
+    image.onerror=()=>{URL.revokeObjectURL(url);reject(Error());};
+    image.src=url;
+  });
+}
+function setupOverview(){
+  fields.elevation="3D 高度 cm";
+  numberLimits.elevation=[1,800];
+  const canvas=el("model-canvas");
+  function setView(overview){
+    el("overview").hidden=!overview;
+    el("editor-view").hidden=overview;
+    el("shopping-panel").hidden=overview;
+    el("edit-view").setAttribute("aria-pressed",!overview);
+    el("overview-view").setAttribute("aria-pressed",overview);
+    if(overview)refreshOverview(groups());
+  }
+  el("edit-view").onclick=()=>setView(false);
+  el("overview-view").onclick=()=>setView(true);
+  window.addEventListener("beforeprint",()=>{if(!el("overview").hidden)setView(false);});
+  const changeZoom=factor=>{camera.zoom=limit(camera.zoom*factor,.25,6);drawModel();};
+  for(const mode of ["orbit","pan"])el(mode+"-mode").onclick=()=>{
+    camera.mode=mode;
+    for(const name of ["orbit","pan"])el(name+"-mode").setAttribute("aria-pressed",mode===name);
+  };
+  el("model-home").onclick=()=>{resetCamera();refreshOverview(groups());};
+  el("model-minus").onclick=()=>changeZoom(.8);
+  el("model-plus").onclick=()=>changeZoom(1.25);
+  el("model-walls").onchange=()=>drawModel();
+  el("model-cutaway").onchange=()=>drawModel();
+  el("model-height").onchange=event=>{
+    if(!event.target.value||!event.target.reportValidity())return;
+    project.wallHeight=Number(event.target.value);edit();
+  };
+  el("overview").onclick=event=>{
+    const button=event.target.closest("[data-room]");
+    if(!button)return;
+    camera.room=button.dataset.room||null;camera.zoom=1;camera.dx=0;camera.dy=0;
+    refreshOverview(groups());
+  };
+  el("zone-cards").oninput=event=>{
+    const id=event.target.dataset.zone;
+    if(!id||!project.items.some(o=>o.id===id&&o.type==="room"))return;
+    project.zones=Object.assign(Object.create(null),project.zones,{[id]:event.target.value.slice(0,500)});
+    saveLocal();
+  };
+  el("zone-cards").onchange=()=>registerChange();
+  canvas.addEventListener("pointerdown",event=>{
+    if(event.pointerType==="mouse"&&![0,2].includes(event.button))return;
+    if(modelPointers.size>=2)return;
+    modelPointers.set(event.pointerId,{x:event.clientX,y:event.clientY,pan:event.button===2||event.shiftKey});
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove",event=>{
+    const old=modelPointers.get(event.pointerId);
+    if(!old)return;
+    const p={...old,x:event.clientX,y:event.clientY};
+    const other=[...modelPointers].find(([id])=>id!==event.pointerId)?.[1];
+    const dx=p.x-old.x,dy=p.y-old.y;
+    if(other){
+      const previous=Math.hypot(other.x-old.x,other.y-old.y);
+      if(previous>4)camera.zoom=limit(camera.zoom*Math.hypot(other.x-p.x,other.y-p.y)/previous,.25,6);
+      camera.dx+=dx/2;camera.dy+=dy/2;
+    }else if(camera.mode==="pan"||p.pan){
+      camera.dx+=dx;camera.dy+=dy;
+    }else{
+      camera.yaw+=dx*.009;
+      camera.pitch=limit(camera.pitch+dy*.008,.08,1.53);
+    }
+    modelPointers.set(event.pointerId,p);drawModel();
+  });
+  for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,e=>modelPointers.delete(e.pointerId));
+  canvas.addEventListener("contextmenu",event=>event.preventDefault());
+  canvas.addEventListener("wheel",event=>{event.preventDefault();changeZoom(Math.exp(limit(-event.deltaY*.002,-.5,.5)));},{passive:false});
+  canvas.addEventListener("keydown",event=>{
+    const turns={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]};
+    if(turns[event.key]){
+      event.preventDefault();event.stopPropagation();
+      const [x,y]=turns[event.key];camera.yaw+=x;camera.pitch=limit(camera.pitch+y,.08,1.53);drawModel();
+    }else if(["+","=","-"].includes(event.key)){
+      event.preventDefault();event.stopPropagation();changeZoom(event.key==="-"?.8:1.25);
+    }
+  });
+  modelResize=new ResizeObserver(()=>{if(!el("overview").hidden)drawModel();});
+  modelResize.observe(canvas);
+  el("capture-3d").onclick=()=>addGallery([{id:floorId(),kind:"model",title:project.name+" · 3D 模型",src:galleryRaster(canvas)}]);
+  el("capture-2d").onclick=()=>{
+    const image=new Image(),target=project;
+    image.onload=()=>{
+      if(project===target)addGallery([{id:floorId(),kind:"plan",title:project.name+" · 2D 平面圖",src:galleryRaster(image)}]);
+    };
+    image.onerror=()=>showError("無法轉換 2D 平面圖。");
+    image.src=getPlanImage();
+  };
+  el("gallery-import").onchange=async event=>{
+    const target=project,files=[...event.target.files];event.target.value="";
+    if(!files.length)return;
+    const available=10-(project.gallery?.length??0);
+    if(available<=0){showError("每個方案最多 10 張圖，請先移除不需要的圖片。");return;}
+    const batch=await Promise.allSettled(files.slice(0,available).map(async file=>({
+      id:floorId(),kind:"reference",title:file.name.slice(0,100),src:await readGalleryFile(file)
+    })));
+    if(project!==target)return;
+    const images=batch.flatMap(result=>result.status==="fulfilled"?[result.value]:[]);
+    if(images.length)addGallery(images);
+    if(images.length<files.length)showError("部分圖片未加入。每個方案最多 10 張，支援 16 MB 以下的 PNG、JPEG 或 WebP。");
+  };
+  el("gallery-filters").onclick=event=>{
+    if(event.target.dataset.galleryKind){galleryState.kind=event.target.dataset.galleryKind;renderGallery();}
+  };
+  el("gallery-cards").onclick=event=>{
+    const preview=event.target.closest("[data-image]");
+    if(preview){openImage(preview.dataset.image);return;}
+    const id=event.target.dataset.deleteImage;
+    if(id){project.gallery=project.gallery.filter(i=>i.id!==id);edit();}
+  };
+  el("gallery-cards").oninput=event=>{
+    const image=project.gallery?.find(i=>i.id===event.target.dataset.imageTitle);
+    if(image){image.title=event.target.value.trim().slice(0,100)||galleryKinds[image.kind];saveLocal();}
+  };
+  el("gallery-cards").onchange=()=>registerChange();
+  el("gallery-close").onclick=()=>el("gallery-lightbox").close();
+  el("gallery-prev").onclick=()=>galleryMove(-1);
+  el("gallery-next").onclick=()=>galleryMove(1);
+  el("gallery-lightbox").addEventListener("keydown",event=>{
+    if(!["ArrowLeft","ArrowRight"].includes(event.key))return;
+    event.preventDefault();event.stopPropagation();galleryMove(event.key==="ArrowLeft"?-1:1);
+  });
+}
+"use strict";
+
 const el = id => document.getElementById(id);
 const kinds = {room:"空間",furniture:"家具",block:"突出物",door:"單扇門",wall:"牆段",label:"文字標註"};
 const defaults = {
@@ -1171,7 +1496,7 @@ function editor() {
   if(el("editor").dataset.object===editorKey){syncFields(item);return;}
   el("editor").dataset.object=editorKey;
   el("editor").innerHTML=`<div class="fields">${editFields(item).map(field=>{
-    const value=item[field]??(["notes","url"].includes(field)?"":0), label=field==="w"&&item.fixture&&["window","fullWindow"].includes(item.fixture)?"窗寬 cm":field==="w"?({door:"門扇寬度",wall:"牆長",label:"文字大小"}[item.type]||fields[field]):fields[field];
+    const value=item[field]??(["notes","url"].includes(field)?"":field==="elevation"?(item.type==="wall"?project.wallHeight??260:defaultElevation(item)):0), label=field==="w"&&item.fixture&&["window","fullWindow"].includes(item.fixture)?"窗寬 cm":field==="w"?({door:"門扇寬度",wall:"牆長",label:"文字大小"}[item.type]||fields[field]):fields[field];
     if(["estimated","facing"].includes(field)) return `<label class="wide"><input type="checkbox" data-field="${field}" ${value?"checked":""}>${label}</label>`;
     if(field==="swing" || field==="angle"&&(["door","wall"].includes(item.type)||item.fixture)) {
       const options=field==="swing"?[[1,"順時針"],[-1,"逆時針"]]:(item.type==="wall"||item.fixture)?[[0,"水平"],[90,"垂直"]]:[[0,"向右"],[90,"向下"],[180,"向左"],[270,"向上"]];
@@ -1242,6 +1567,7 @@ function render(rebuildRoutes=false) {
   checks(model);
   shopping();
   updateUpgrade(model);
+  refreshOverview(model);
   el("route").setAttribute("aria-pressed",choosing);
   el("clear-route").hidden=!choosing&&!endpoints.length;
   el("project").value=project.name;
@@ -1425,6 +1751,7 @@ el("csv").onclick=()=>{
 };
 setupTools();
 setupUpgrade();
+setupOverview();
 render(true);
 </script>
 </body>
